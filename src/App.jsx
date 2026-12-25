@@ -1,87 +1,65 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TelegramPreview } from './components/TelegramPreview.jsx';
-import { groupByScenario, states } from './states/index.js';
+import { scenarios } from './scenarios/index.js';
+
+function ScreenCard({ step, mod }) {
+  const { meta, Screen } = mod;
+  return (
+    <article className="screen-card" id={meta.id}>
+      <header className="screen-card-header">
+        <span className="step-num">Шаг {step}</span>
+        <h2>{meta.title}</h2>
+        <code className="screen-id">{meta.id}</code>
+      </header>
+      {meta.notes ? <p className="screen-notes">{meta.notes}</p> : null}
+      <TelegramPreview>
+        <Screen />
+      </TelegramPreview>
+    </article>
+  );
+}
 
 export default function App() {
-  const [index, setIndex] = useState(0);
-
-  const current = states[index];
-  const meta = current.meta;
-  const Screen = current.Screen;
-
-  const go = useCallback((next) => {
-    setIndex((i) => Math.min(states.length - 1, Math.max(0, i + next)));
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'ArrowLeft') go(-1);
-      if (e.key === 'ArrowRight') go(1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [go]);
-
-  const scenarioGroups = useMemo(() => groupByScenario(states), []);
+  let globalStep = 0;
 
   return (
-    <div className="app">
-      <aside className="panel">
-        <div className="panel-header">Сценарии · стейты</div>
-        {scenarioGroups.map(([scenario, mods]) => (
-          <div className="scenario-block" key={scenario}>
-            <div className="scenario-title">{scenario}</div>
-            <ul className="state-list">
-              {mods.map((mod) => {
-                const idx = states.indexOf(mod);
-                const active = idx === index;
-                return (
-                  <li className="state-item" key={mod.meta.id}>
-                    <button
-                      type="button"
-                      className={`state-btn${active ? ' active' : ''}`}
-                      onClick={() => setIndex(idx)}
-                    >
-                      {mod.meta.title}
-                      <span className="id">{mod.meta.id}</span>
-                    </button>
-                  </li>
-                );
-              })}
+    <div className="storyboard">
+      <aside className="toc">
+        <div className="toc-title">Сценарии</div>
+        {scenarios.map((sc) => (
+          <div className="toc-scenario" key={sc.id}>
+            <a className="toc-scenario-link" href={`#scenario-${sc.id}`}>
+              {sc.title}
+            </a>
+            <ul>
+              {sc.screens.map((mod) => (
+                <li key={mod.meta.id}>
+                  <a href={`#${mod.meta.id}`}>{mod.meta.title}</a>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
       </aside>
 
-      <main className="center">
-        <div className="nav-bar">
-          <button type="button" onClick={() => go(-1)} disabled={index === 0}>
-            ← Назад
-          </button>
-          <span className="counter">
-            {index + 1} / {states.length}
-          </span>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            disabled={index === states.length - 1}
-          >
-            Далее →
-          </button>
-        </div>
-        <TelegramPreview>
-          <Screen />
-        </TelegramPreview>
-      </main>
+      <main className="storyboard-main">
+        <header className="board-header">
+          <h1>Социальный граф · prototype_64:04</h1>
+          <p>Моки экранов Telegram — скролл сверху вниз, как снимки подряд.</p>
+        </header>
 
-      <aside className="panel notes-panel">
-        <div className="panel-header">Заметки сценария</div>
-        <span className="scenario-tag">{meta.scenario}</span>
-        <h2>{meta.title}</h2>
-        <div className="meta-id">{meta.id}</div>
-        <h3>PRD / UX</h3>
-        <p>{meta.notes}</p>
-      </aside>
+        {scenarios.map((sc) => (
+          <section className="scenario-section" key={sc.id} id={`scenario-${sc.id}`}>
+            <h2 className="scenario-heading">{sc.title}</h2>
+            <div className="screen-stack">
+              {sc.screens.map((mod) => {
+                globalStep += 1;
+                const step = globalStep;
+                return <ScreenCard key={mod.meta.id} step={step} mod={mod} />;
+              })}
+            </div>
+          </section>
+        ))}
+      </main>
     </div>
   );
 }

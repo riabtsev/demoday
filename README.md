@@ -1,6 +1,6 @@
 # Социальный граф — mock board
 
-Интерактивная доска состояний Telegram-бота **prototype_64:04** (MVP «Социальный граф»). Только визуальные моки — без API и бэкенда.
+Лента **скринов Telegram** для бота **prototype_64:04** — скролл сверху вниз, один кадр за другим (storyboard). Без API и бэкенда.
 
 ## Запуск
 
@@ -10,58 +10,67 @@ npm install
 npm run dev
 ```
 
-Откройте URL из терминала (обычно `http://localhost:5173`).
+## Формат
 
-Сборка: `npm run build` · превью билда: `npm run preview`
+Каждый **скрин** — отдельный «снимок» чата в момент сценария:
 
-## Интерфейс
+1. **`bot-entry`** — первый заход: пустой чат, системная кнопка «Запустить».
+2. **`chat-start`** — после старта: в чате `/start` и ответ бота.
+3. Дальше — шаги онбординга, поиска и т.д.
 
-- **Слева** — сценарии и список стейтов (клик переключает экран).
-- **По центру** — превью Telegram (тёмная тема, шапка бота, бабблы, inline-клавиатура).
-- **Справа** — заголовок, `id` стейта и заметки по PRD.
-- **Навигация** — «Назад / Далее», стрелки ← → на клавиатуре; порядок как в `src/states/index.js`.
+Сценарии и порядок скринов задаются в `src/scenarios/index.js`.
 
-## Как добавить стейт
+## Как добавить скрин
 
-1. Создайте файл `src/states/<kebab-id>.jsx`.
-2. Экспортируйте объект **`meta`** и компонент **`Screen`**:
+1. Файл `src/screens/<id>.jsx`:
 
 ```jsx
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
+// или для экрана входа: BotEntryEmpty + BotStartBar из BotStartBar.jsx
 
 export const meta = {
-  id: 'my-new-state',
-  title: 'Заголовок в сайдбаре',
-  scenario: 'Поиск', // группа в левой колонке
-  notes: 'Заметки для дизайна и PRD.',
+  id: 'my-screen',
+  title: 'Подпись над моком',
+  notes: 'Коротко для дизайна / PRD.',
 };
 
 export function Screen() {
   return (
     <TelegramScreen
       messages={[
-        { text: 'Текст бота', time: '12:00' },
-        { out: true, text: 'Ответ пользователя', time: '12:01' },
+        { out: true, text: '/start', time: '12:00' },
+        { text: 'Ответ бота', time: '12:00' },
       ]}
-      keyboardRows={[['Кнопка 1'], ['Кнопка 2', 'Кнопка 3']]}
+      keyboardRows={[['Кнопка']]}
     />
   );
 }
 ```
 
-3. Импортируйте модуль в `src/states/index.js` и добавьте в массив **`states`** (порядок = prev/next).
+2. Импорт и вставка в `screens[]` нужного сценария в `src/scenarios/index.js`.
 
-Опционально: в `messages[].text` можно передать JSX (карточки, цепочки интро) — см. `search-results.jsx`, `person-compact.jsx`.
+**Совет:** на следующих скринах одного сценария показывайте накопленную историю чата (как в `onboarding-about.jsx`), чтобы было видно, что изменилось.
 
-## Текущие state id
+## Экран входа в бота
 
-| id | Сценарий |
-|----|----------|
-| `onboarding-about` | Онбординг |
-| `home-search` | Навигация |
-| `graph-empty` | Окружение |
-| `search-query` | Поиск |
-| `search-results` | Поиск |
-| `person-compact` | Поиск |
-| `invite-start` | Окружение |
-| `active-request-teaser` | Навигация |
+```jsx
+import { BotEntryEmpty, BotStartBar } from '../components/BotStartBar.jsx';
+
+export function Screen() {
+  return (
+    <>
+      <BotEntryEmpty />
+      <BotStartBar />
+    </>
+  );
+}
+```
+
+## Сценарии (текущие)
+
+| Сценарий | screen ids |
+|----------|------------|
+| Вход и онбординг | `bot-entry`, `chat-start`, `onboarding-about` |
+| Меню и окружение | `home-search`, `graph-empty`, `invite-start` |
+| Поиск человека | `search-query`, `search-results`, `person-compact` |
+| Прочее | `active-request-teaser` |

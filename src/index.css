@@ -12,6 +12,7 @@
   --tg-bubble-out: #2b5278;
   --tg-keyboard: #17212b;
   --tg-key: #2b3c4f;
+  --tg-start: #2aabee;
   --radius-phone: 28px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -23,8 +24,8 @@
 html,
 body,
 #root {
-  height: 100%;
   margin: 0;
+  min-height: 100%;
 }
 
 body {
@@ -32,135 +33,149 @@ body {
   color: var(--text);
 }
 
-.app {
+.storyboard {
   display: grid;
-  grid-template-columns: 280px 1fr 320px;
-  height: 100%;
-  min-height: 0;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
 }
 
-.panel {
+.toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
   background: var(--bg-panel);
   border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
 }
 
-.panel:last-of-type {
-  border-right: none;
-  border-left: 1px solid var(--border);
-}
-
-.panel-header {
-  padding: 16px 18px;
+.toc-title {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
 }
 
-.scenario-block {
-  border-bottom: 1px solid var(--border);
+.toc-scenario {
+  margin-bottom: 16px;
 }
 
-.scenario-title {
-  padding: 12px 18px 8px;
+.toc-scenario-link {
+  display: block;
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 6px;
 }
 
-.state-list {
+.toc-scenario ul {
   list-style: none;
   margin: 0;
-  padding: 0 8px 12px;
+  padding: 0 0 0 8px;
 }
 
-.state-item {
-  margin: 2px 0;
+.toc-scenario li {
+  margin: 4px 0;
 }
 
-.state-btn {
-  width: 100%;
-  text-align: left;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.15s;
-}
-
-.state-btn:hover {
-  background: var(--bg-panel-hover);
-}
-
-.state-btn.active {
-  background: #243044;
-  color: var(--accent);
-}
-
-.state-btn .id {
-  display: block;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 2px;
-  font-family: ui-monospace, monospace;
-}
-
-.center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  min-height: 0;
-  overflow: auto;
-  background: radial-gradient(ellipse at 50% 0%, #1a2233 0%, var(--bg-app) 55%);
-}
-
-.nav-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  width: min(390px, 100%);
-}
-
-.nav-bar button {
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-panel);
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.nav-bar button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.nav-bar .counter {
-  flex: 1;
-  text-align: center;
+.toc-scenario a {
   font-size: 13px;
   color: var(--text-muted);
+  text-decoration: none;
+}
+
+.toc-scenario a:hover {
+  color: var(--text);
+}
+
+.storyboard-main {
+  padding: 32px 40px 80px;
+  max-width: 520px;
+}
+
+.board-header {
+  margin-bottom: 40px;
+}
+
+.board-header h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.board-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.scenario-section {
+  margin-bottom: 48px;
+}
+
+.scenario-heading {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.screen-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.screen-card {
+  scroll-margin-top: 24px;
+}
+
+.screen-card-header {
+  margin-bottom: 10px;
+}
+
+.step-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.screen-card-header h2 {
+  margin: 4px 0 6px;
+  font-size: 17px;
+}
+
+.screen-id {
+  font-size: 12px;
+  color: var(--accent);
+  background: #1a2230;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.screen-notes {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a8b0bb;
 }
 
 .phone {
-  width: min(390px, 100%);
-  height: min(780px, calc(100vh - 140px));
+  width: 100%;
+  max-width: 390px;
+  min-height: 520px;
   background: var(--tg-bg);
   border-radius: var(--radius-phone);
   border: 3px solid #2a3544;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -219,6 +234,40 @@ body {
   gap: 6px;
 }
 
+.tg-chat-empty {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.empty-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6d7a88;
+  max-width: 260px;
+}
+
+.tg-start-bar {
+  padding: 8px 10px 14px;
+  background: var(--tg-header);
+  border-top: 1px solid #0d1218;
+}
+
+.tg-start-btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--tg-start);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: default;
+}
+
 .bubble {
   max-width: 88%;
   padding: 9px 12px;
@@ -246,6 +295,10 @@ body {
   font-size: 11px;
   color: rgba(255, 255, 255, 0.45);
   margin-top: 4px;
+}
+
+.bubble.out .time {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .tg-keyboard {
@@ -278,11 +331,6 @@ body {
   text-align: center;
 }
 
-.kb-btn.primary {
-  background: #2b5278;
-  color: #fff;
-}
-
 .inline-card {
   margin-top: 8px;
   padding: 10px;
@@ -300,46 +348,4 @@ body {
   margin-top: 6px;
   font-size: 12px;
   color: #7eb8e8;
-}
-
-.notes-panel {
-  padding: 18px;
-  overflow-y: auto;
-}
-
-.notes-panel h2 {
-  margin: 0 0 8px;
-  font-size: 18px;
-}
-
-.notes-panel .meta-id {
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.notes-panel h3 {
-  margin: 16px 0 8px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.notes-panel p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #c5cad1;
-}
-
-.notes-panel .scenario-tag {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: #243044;
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 12px;
 }
