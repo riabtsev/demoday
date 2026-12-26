@@ -8,6 +8,7 @@ import {
   WELCOME,
 } from './onboarding-shared.js';
 import { STORY_INVITE_TOKEN, STORY_INVITER } from './invite-story.js';
+import { SEARCH_AFTER_CONNECT } from './invite-shared.js';
 
 export const INVITE_START_PARAM = STORY_INVITE_TOKEN;
 export const INVITER_USERNAME = STORY_INVITER;
@@ -46,7 +47,7 @@ export const INVITE_ARRIVAL_ACCEPT_PROMPT = `Осталось принять з�
 
 export const INVITE_ARRIVAL_ACCEPT_USER = 'Принять знакомство';
 
-export const INVITE_ARRIVAL_CONNECTED = `${INVITER_USERNAME} теперь в вашей сети.`;
+export const INVITE_ARRIVAL_CONNECTED = `${INVITER_USERNAME} теперь в твоей сети.`;
 
 export const historyInviteArrivalAccept = [
   ...historyInviteArrivalAboutReply,
@@ -57,4 +58,5 @@ export const historyInviteArrivalDone = [
   ...historyInviteArrivalAccept,
   { out: true, text: INVITE_ARRIVAL_ACCEPT_USER, time: '12:06' },
   { text: INVITE_ARRIVAL_CONNECTED, time: '12:06' },
+  { text: SEARCH_AFTER_CONNECT, time: '12:06' },
 ];

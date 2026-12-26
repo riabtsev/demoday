@@ -1,32 +1,17 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
+import { SEARCH_AFTER_CONNECT } from './invite-shared.js';
 
 export const meta = {
   id: 'home-search',
   title: 'Главное — поиск',
   scenario: 'Навигация',
-  notes:
-    'Поиск — основное действие в MVP. Меню бота: Найти человека, Мои связи, О себе, История, Демо-сеть, Активный запрос. Свободный текст, ощущение вопроса в чате.',
+  notes: 'Устаревший мок: поиск только текстом в чате, меню — О себе и Мои связи.',
 };
 
 export function Screen() {
   return (
     <TelegramScreen
-      messages={[
-        {
-          text: 'Готово! Теперь можно искать людей через вашу сеть знакомств.',
-          time: '18:05',
-        },
-        {
-          text: 'Кого вы хотите найти? Опишите свободным текстом — роль, интерес, задачу.',
-          time: '18:05',
-        },
-      ]}
-      keyboardRows={[
-        ['🔍 Найти человека'],
-        ['Мои связи', 'О себе'],
-        ['История', 'Демо-сеть'],
-        ['Активный запрос'],
-      ]}
+      messages={[{ text: SEARCH_AFTER_CONNECT, time: '18:05' }]}
     />
   );
 }

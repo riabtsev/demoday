@@ -6,7 +6,7 @@ export function TelegramScreen({ messages = [], keyboardRows = null }) {
   return (
     <>
       {messages.map((m, i) => {
-        const attachKb = keyboardRows && i === lastBotIndex;
+        const footerKb = m.keyboardRows ?? (keyboardRows && i === lastBotIndex ? keyboardRows : null);
 
         if (m.out) {
           return (
@@ -26,7 +26,7 @@ export function TelegramScreen({ messages = [], keyboardRows = null }) {
             <BubbleIn
               key={i}
               time={m.time}
-              footer={attachKb ? <InlineKeyboard rows={keyboardRows} /> : null}
+              footer={footerKb ? <InlineKeyboard rows={footerKb} /> : null}
             >
               <span className="tg-copyable">{m.text}</span>
             </BubbleIn>
@@ -37,7 +37,7 @@ export function TelegramScreen({ messages = [], keyboardRows = null }) {
           <BubbleIn
             key={i}
             time={m.time}
-            footer={attachKb ? <InlineKeyboard rows={keyboardRows} /> : null}
+            footer={footerKb ? <InlineKeyboard rows={footerKb} /> : null}
           >
             {m.text}
             {m.extra}

@@ -1245,6 +1245,36 @@ body {
   background: #f8fafc;
 }
 
+.search-card-badge {
+  font-weight: 400;
+  color: var(--tg-text-secondary);
+  font-size: 14px;
+}
+
+.search-path {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #0f766e;
+  font-weight: 500;
+}
+
+.search-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--tg-text-secondary);
+}
+
+.search-traits {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.search-traits li {
+  margin-bottom: 4px;
+}
+
 /* Footer */
 .tg-footer {
   flex-shrink: 0;
