@@ -7,6 +7,7 @@ export const MARINA_HANDLE = STORY_INVITEE;
 export const MARINA_LABEL = 'Марина П.';
 export const OLEG_LABEL = 'Олег Т.';
 export const DIMA_LABEL = 'Дима С.';
+export const VERA_LABEL = 'Вера К.';
 export const IGOR_LABEL = 'Игорь, без аккаунта';
 /** В выдаче поиска — без личного имени (карточка без аккаунта не светим в чужом поиске) */
 export const BMW_MECHANIC_LABEL = 'Механик, BMW (Казань)';

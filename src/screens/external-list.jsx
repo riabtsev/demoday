@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalListStep } from './external-shared.js';
+import { historyExternalListStep } from './external-shared.jsx';
 
 export const meta = {
   id: 'external-list',

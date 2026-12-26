@@ -4,17 +4,14 @@ import {
   copySearchAfterConnect,
   copySearchFooter,
   copySearchFooterRefine,
-  copySearchFooterRefineHint,
 } from './bot-copy.jsx';
 import { INVITE_CONNECTED } from './invite-shared.js';
 import { T } from './invite-story.js';
 import {
   DIMA_LABEL,
-  EXTERNAL_COFFEE_LABEL,
-  IGOR_LABEL,
   MARINA_LABEL,
   OLEG_LABEL,
-  BMW_MECHANIC_LABEL,
+  VERA_LABEL,
   QUERY_BMW,
   QUERY_COFFEE,
   QUERY_REFINE,
@@ -25,8 +22,7 @@ export const SEARCH_LOOKING = 'Ищу в твоей сети…';
 
 export const OLEG_CONNECTED = `${OLEG_LABEL} теперь в твоей сети.`;
 
-export const NETWORK_READY =
-  'В твоей сети Марина и Олег. Напиши, кого ищешь — своими словами.';
+export const NETWORK_READY = 'В твоей сети Марина и Олег. Напиши, кого ищешь.';
 
 export const TELEGRAM_VIA_MARINA_INTRO =
   'Привет! Можешь познакомить меня с Димой? Кажется, вы с Димой знакомы.';
@@ -43,7 +39,8 @@ export const TELEGRAM_LONG_PATH =
 export const TELEGRAM_DIMA_HINT =
   'Совет: если путь через Диму — спроси сначала его, потом Марину.';
 
-export const TELEGRAM_MARINA_DIRECT = 'Привет! Хочу кое-что у тебя спросить, есть минутка?';
+export const TELEGRAM_MARINA_DIRECT =
+  'Привет! Хочу спросить про закупки кофе. Найдётся несколько минут?';
 
 export const SEARCH_MORE_END = 'Больше никого подходящего не нашёл.';
 
@@ -60,7 +57,6 @@ const searchQueryOnly = [{ out: true, text: QUERY_COFFEE, time: '18:12' }];
 export const historySearchQuery = [
   ...historySearchReady,
   { out: true, text: QUERY_COFFEE, time: '18:12' },
-  { text: SEARCH_LOOKING, time: '18:12' },
 ];
 
 export function resultDima(time = '18:12') {
@@ -78,17 +74,17 @@ export function resultDima(time = '18:12') {
   };
 }
 
-export function resultExternal(time = '18:12') {
+export function resultVera(time = '18:12') {
   return {
     text: (
       <SearchPersonCard
-        name={EXTERNAL_COFFEE_LABEL}
-        why="Открыла и ведёт кофейни в Алматы."
-        paths={['Марина → Дима → его знакомая']}
+        name={VERA_LABEL}
+        why="Открыла две кофейни в Алматы. Знает, как выбрать место для второй точки."
+        paths={['Марина → Дима → Вера', 'Олег → Дима → Вера']}
       />
     ),
     time,
-    keyboardRows: [['Спросить через Марину'], ['Не подходит']],
+    keyboardRows: [['Через Марину', 'Через Олега'], ['Не подходит']],
   };
 }
 
@@ -107,19 +103,8 @@ export function resultMarinaDirect(time = '18:12') {
   };
 }
 
-export function resultIgorBmw(time = '18:21') {
-  return {
-    text: (
-      <SearchPersonCard
-        name={BMW_MECHANIC_LABEL}
-        why="Делает ТО и сложный ремонт иномарок."
-        paths={['Олег → знакомый механик']}
-      />
-    ),
-    time,
-    keyboardRows: [['Спросить через Олега'], ['Не подходит']],
-  };
-}
+export const BMW_OLEG_OFFER =
+  'Специалиста по BMW в сети не нашёл. Олег Т. может познакомить со специалистом по ремонту авто.';
 
 function resultDimaNotFit(time = '18:12') {
   return {
@@ -130,7 +115,7 @@ function resultDimaNotFit(time = '18:12') {
 
 const searchResultsTail = [
   resultDima(),
-  resultExternal(),
+  resultVera(),
   resultMarinaDirect(),
   {
     text: copySearchFooter,
@@ -139,20 +124,16 @@ const searchResultsTail = [
   },
 ];
 
-export const historySearchResults = [...historySearchQuery.slice(0, -1), ...searchResultsTail];
+export const historySearchResults = [...historySearchQuery, ...searchResultsTail];
 
 export const historySearchResultDimaStep = chatMessages(searchQueryOnly, resultDima());
 
-export const historySearchResultExternalStep = chatMessages(
-  searchQueryOnly,
-  resultDima(),
-  resultExternal(),
-);
+export const historySearchResultVeraStep = chatMessages(searchQueryOnly, resultDima(), resultVera());
 
 export const historySearchResultMarinaStep = chatMessages(
   searchQueryOnly,
   resultDima(),
-  resultExternal(),
+  resultVera(),
   resultMarinaDirect(),
 );
 
@@ -166,7 +147,7 @@ export const historySearchNotFitStep = chatMessages(
 export const historySearchMoreStep = chatMessages(
   searchQueryOnly,
   resultDima(),
-  resultExternal(),
+  resultVera(),
   resultMarinaDirect(),
   tapButton('Показать ещё', '18:12'),
   { text: SEARCH_MORE_END, time: '18:12', keyboardRows: [['Уточнить']] },
@@ -175,7 +156,7 @@ export const historySearchMoreStep = chatMessages(
 const refineFooterContext = [
   ...searchQueryOnly,
   resultDima('18:12'),
-  resultExternal(),
+  resultVera(),
   resultMarinaDirect(),
   {
     text: copySearchFooter,
@@ -205,25 +186,21 @@ export const historyRefineResultsStep = chatMessages(
   {
     text: (
       <>
-        <b>Хочу открыть кофейню</b>
-        <i>, именно в Алматы</i>
+        <b>Открытие кофейни</b>
+        <i> · Алматы</i>
       </>
     ),
     time: '18:14',
   },
-  resultExternal('18:14'),
-  resultDima('18:14'),
-  resultMarinaDirect('18:14'),
+  resultVera('18:14'),
   {
     text: (
       <>
-        {copySearchFooterRefine}
-        {'\n'}
-        {copySearchFooterRefineHint}
+        {copySearchFooterRefine} Показать остальных без ограничения по городу?
       </>
     ),
     time: '18:14',
-    keyboardRows: [['Показать ещё', 'Уточнить']],
+    keyboardRows: [['Вернуть весь список'], ['Уточнить']],
   },
 );
 
@@ -282,23 +259,10 @@ export const historySearchTelegramFallbackStep = chatMessages(
 
 export const historySearchBmwStep = chatMessages(
   [{ out: true, text: QUERY_BMW, time: '18:21' }],
-  resultIgorBmw('18:21'),
-);
-
-export const historySearchTelegramLongStep = chatMessages(
-  searchQueryOnly,
-  resultExternal(),
-  tapButton('Спросить через Марину', '18:13'),
   {
-    text: (
-      <>
-        Вот текст для Марины.
-        {'\n\n'}
-        <TgBlockquote>{TELEGRAM_LONG_PATH}</TgBlockquote>
-      </>
-    ),
-    time: '18:13',
-    keyboardRows: [['Открыть чат с Мариной'], ['Скопировать текст']],
+    text: BMW_OLEG_OFFER,
+    time: '18:21',
+    keyboardRows: [['Спросить Олега'], ['Уточнить']],
   },
 );
 
@@ -315,7 +279,7 @@ export const historySearchTelegramMarinaDirectStep = chatMessages(
       </>
     ),
     time: '18:13',
-    keyboardRows: [['Открыть чат с Мариной']],
+    keyboardRows: [['Открыть чат'], ['Скопировать текст']],
   },
 );
 

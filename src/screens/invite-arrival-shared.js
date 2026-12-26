@@ -20,9 +20,18 @@ export const INVITEE_ABOUT_SAMPLE =
 
 const arrivalWelcome = `Привет! Я 64:04–search. Тебя позвал ${INVITER_USERNAME}. Помогу найти человека с нужным опытом и подскажу, кого попросить о знакомстве.`;
 
+export const INVITE_ARRIVAL_KNOWN_PROMPT =
+  'Никита Л. приглашает тебя в свою сеть. Вы знакомы лично?';
+
 const BASE_INVITE = [
   { out: true, text: `/start ${INVITE_START_PARAM}`, time: T.marinaStart },
   { text: arrivalWelcome, time: T.marinaStart },
+  {
+    text: INVITE_ARRIVAL_KNOWN_PROMPT,
+    time: T.marinaStart,
+    keyboardRows: [['Продолжить'], ['Позже'], ['Отклонить']],
+  },
+  { tap: 'Продолжить', time: T.marinaStart },
 ];
 
 export const historyInviteArrivalOpen = BASE_INVITE;
@@ -60,13 +69,16 @@ export const historyInviteArrivalOnboarding = [
 ];
 
 export const INVITE_ARRIVAL_ACCEPT_PROMPT =
-  'Добавить Никиту в знакомые? После этого вы сможете искать людей через знакомых друг друга.';
+  'Добавить Никиту в знакомые? Он увидит твоё имя и подтвердит, что приглашал именно тебя. После этого вы сможете писать друг другу в Telegram. Показ путей через тебя настраивается отдельно.';
 
-export const INVITE_ARRIVAL_ACCEPT_USER = 'Добавить';
+export const INVITE_ARRIVAL_ACCEPT_USER = 'Принять приглашение';
 export const INVITE_ARRIVAL_LATER_USER = 'Позже';
 export const INVITE_ARRIVAL_DECLINE_USER = 'Отклонить';
 
-export const INVITE_ARRIVAL_CONNECTED = `${INVITER_USERNAME} теперь в твоей сети.`;
+export const INVITE_ARRIVAL_WAITING =
+  'Ждём подтверждения Никиты. Пока он не появился в твоих знакомых.';
+
+export const INVITE_ARRIVAL_CONNECTED = 'Никита теперь в твоих знакомых. Напиши, кого ищешь.';
 
 export const INVITE_ARRIVAL_DECLINED =
   'Ок. Знакомство можно принять позже — в разделе «Мои знакомые» появится приглашение.';
@@ -91,11 +103,23 @@ export const historyInviteArrivalDecline = [
   { text: INVITE_ARRIVAL_DECLINED, time: T.marinaAccept },
 ];
 
-export const historyInviteArrivalDone = [
+export const historyInviteArrivalWaiting = [
   ...historyInviteArrivalAccept,
   { tap: INVITE_ARRIVAL_ACCEPT_USER, time: T.marinaAccept },
-  { text: INVITE_ARRIVAL_CONNECTED, time: T.marinaAccept },
-  { text: copySearchAfterConnect, time: T.marinaAccept },
+  {
+    text: INVITE_ARRIVAL_WAITING,
+    time: T.marinaAccept,
+    keyboardRows: [['Отозвать ответ']],
+  },
+];
+
+export const historyInviteArrivalDone = [
+  ...historyInviteArrivalWaiting,
+  {
+    text: INVITE_ARRIVAL_CONNECTED,
+    time: T.inviteAccepted,
+    keyboardRows: [['Мои знакомые']],
+  },
 ];
 
 export const INVITE_RACE_LOST =

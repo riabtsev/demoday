@@ -1,3 +1,4 @@
+import { chatMessages, tapButton } from '../components/story-step.js';
 import { copyAboutAckMore } from './bot-copy.jsx';
 import { T } from './invite-story.js';
 
@@ -149,6 +150,36 @@ export const historyAboutReply = [
   { text: ABOUT_ACK, time: T.nikitaDone },
   { text: copyAboutAckMore, time: T.nikitaDone },
 ];
+
+export const PROFILE_READY_LEAD =
+  'Профиль готов. Чтобы начать поиск, пригласи первого знакомого.';
+
+export const CARD_PREVIEW_TEXT = `Никита Л.
+Организует городские маркеты. Помогает с продвижением и выбором площадок.
+Интересы · бег, походы.
+Ищет · людей с опытом открытия кофейни.`;
+
+export const historyCardPreview = [
+  ...historyAboutReply,
+  {
+    text: CARD_PREVIEW_TEXT,
+    time: T.nikitaDone,
+    keyboardRows: [
+      ['Изменить карточку', 'Настроить видимость'],
+      ['Сохранить профиль', 'Позже'],
+    ],
+  },
+];
+
+export const historyProfileInviteReady = chatMessages(
+  historyCardPreview,
+  tapButton('Сохранить профиль', T.nikitaInvite),
+  {
+    text: PROFILE_READY_LEAD,
+    time: T.nikitaInvite,
+    keyboardRows: [['Пригласить'], ['Открыть меню']],
+  },
+);
 
 export const BOT_MENU_COMMANDS = [
   { title: 'О себе', command: '/about_me' },

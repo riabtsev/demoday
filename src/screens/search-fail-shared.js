@@ -23,7 +23,7 @@ export const FAIL_PATH_GONE = 'Через Марину к Диме больше 
 
 export const historyFailEmptyNetwork = [
   { text: copySearchOpenEmpty, time: '16:50' },
-  { out: true, text: QUERY_COFFEE, time: '16:51' },
+  { out: true, text: QUERY_COFFEE, time: T.emptySearch },
   {
     text: copyFailEmptyNetwork,
     time: '16:51',
@@ -36,7 +36,7 @@ export const historyFailNoMatchStep = [
   {
     text: FAIL_NO_MATCH,
     time: '18:20',
-    keyboardRows: [['Уточнить', 'Спросить знакомых']],
+    keyboardRows: [['Уточнить', 'Спросить знакомых'], ['Попросить подобрать человека']],
   },
 ];
 
@@ -71,8 +71,8 @@ export const DEFERRED_SAVED = 'Сохранил запрос. Напомню, к
 
 export const historyDeferredRetry = chatMessages(
   historyFailEmptyNetwork,
-  tapButton('Сохранить', T.nikitaInvite),
-  { text: DEFERRED_SAVED, time: T.nikitaInvite },
+  tapButton('Сохранить', T.emptySearchSave),
+  { text: DEFERRED_SAVED, time: T.emptySearchSave },
   {
     text: copyDeferredRetryOffer(QUERY_DEFERRED),
     time: T.inviteAccepted,

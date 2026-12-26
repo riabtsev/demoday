@@ -1,12 +1,12 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalConsentStep } from './external-shared.js';
+import { historyExternalTopicStep } from './external-shared.jsx';
 
 export const meta = {
-  id: 'external-consent',
-  title: 'Согласие',
+  id: 'external-topic',
+  title: 'Тема помощи',
   clientMode: 'bot-menu',
 };
 
 export function Screen() {
-  return <TelegramScreen messages={historyExternalConsentStep} />;
+  return <TelegramScreen messages={historyExternalTopicStep} />;
 }

@@ -1,9 +1,9 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalPreview } from './external-shared.js';
+import { historyExternalPreview } from './external-shared.jsx';
 
 export const meta = {
   id: 'external-preview',
-  title: 'Что увидят другие',
+  title: 'Олег · спросить знакомого',
   clientMode: 'bot-menu',
 };
 

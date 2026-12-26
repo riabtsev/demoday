@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalPreviewWarnStep } from './external-shared.js';
+import { historyExternalPreviewWarnStep } from './external-shared.jsx';
 
 export const meta = {
   id: 'external-preview-warn',

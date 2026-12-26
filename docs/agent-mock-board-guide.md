@@ -15,7 +15,8 @@
 | `src/components/telegram-ui.jsx` | Плейсхолдеры гифок онбординга, `InlineKeyboard` |
 | `src/components/story-step.js` | `chatMessages(...)`, `tapButton(label)` для цепочек |
 | `src/App.jsx` | Вёрстка доски: ветка → ряд телефонов со стрелками |
-| `docs/superpowers/specs/2026-12-26-bot-scenarios-design.md` | Продуктовая спека сценариев |
+| `docs/2026-12-26-bot-scenarios-final.md` | **Целевые сценарии доски** (приоритет при расхождении) |
+| `docs/superpowers/specs/2026-12-26-bot-scenarios-design.md` | Продуктовый черновик |
 | `docs/2026-12-26-scenarios-audit.md` | Аудит и решения по копирайту |
 
 ## Как устроен один экран

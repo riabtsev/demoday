@@ -17,11 +17,21 @@ export const historySuggestPromptStep = chatMessages(
   { text: copySuggestPrompt(), time: '19:20', keyboardRows: [['Отмена']] },
 );
 
-export const historySuggestSentStep = chatMessages(
+export const historySuggestPreviewStep = chatMessages(
   historyConnectionsMarinaStep,
   tapButton('Дополнить', '19:20'),
   { text: copySuggestPrompt(), time: '19:20' },
   { out: true, text: SUGGEST_TEXT, time: '19:21' },
+  {
+    text: `Марина увидит твоё имя и предложение «${SUGGEST_TEXT}». Только она решит, добавлять ли это в профиль.`,
+    time: '19:21',
+    keyboardRows: [['Отправить Марине'], ['Изменить'], ['Отмена']],
+  },
+);
+
+export const historySuggestSentStep = chatMessages(
+  historySuggestPreviewStep,
+  tapButton('Отправить Марине', '19:21'),
   { text: SUGGEST_SENT, time: '19:21' },
 );
 

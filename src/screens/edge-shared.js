@@ -62,7 +62,7 @@ export const historyEdgeExistingUserInvite = [
   {
     text: 'Добавить Никиту в знакомые? После этого вы сможете искать людей через знакомых друг друга.',
     time: '14:00',
-    keyboardRows: [['Добавить']],
+    keyboardRows: [['Принять приглашение']],
   },
   { tap: INVITE_ARRIVAL_ACCEPT_USER, time: '14:01' },
   { text: '@nikita_l теперь в твоей сети.', time: '14:01' },

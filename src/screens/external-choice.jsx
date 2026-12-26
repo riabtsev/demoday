@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalChoice } from './external-shared.js';
+import { historyExternalChoice } from './external-shared.jsx';
 
 export const meta = {
   id: 'external-choice',

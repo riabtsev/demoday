@@ -13,13 +13,13 @@ export const copySearchOpenEmpty = (
   </>
 );
 
-export const copySearchFooter = <i>Вот кого нашёл.</i>;
-
-export const copySearchFooterRefine = (
+export const copySearchFooter = (
   <>
-    В Алматы нашёл <b>одного</b> человека. Ещё двое могут помочь, но они не оттуда.
+    <i>Нашёл троих. Бесплатных поисков осталось 4 из 5.</i>
   </>
 );
+
+export const copySearchFooterRefine = <>В Алматы нашёл одного человека.</>;
 
 export const copySearchFooterRefineHint = (
   <>

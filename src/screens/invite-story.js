@@ -29,6 +29,8 @@ export const T = {
   nikitaAbout: '16:47',
   nikitaDone: '16:48',
   nikitaInvite: '16:49',
+  emptySearch: '16:51',
+  emptySearchSave: '16:52',
   marinaStart: '16:52',
   marinaDone: '16:58',
   marinaAccept: '17:00',

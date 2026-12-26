@@ -8,6 +8,7 @@ import * as onboardingDisplayNameEdit from '../screens/onboarding-display-name-e
 import * as onboardingAbout from '../screens/onboarding-about.jsx';
 import * as onboardingAboutTooShort from '../screens/onboarding-about-too-short.jsx';
 import * as onboardingAboutReply from '../screens/onboarding-about-reply.jsx';
+import * as onboardingCardPreview from '../screens/onboarding-card-preview.jsx';
 import * as onboardingReady from '../screens/onboarding-ready.jsx';
 
 import * as inviteShare from '../screens/invite-share.jsx';
@@ -17,6 +18,7 @@ import * as inviteAccepted from '../screens/invite-accepted.jsx';
 import * as inviteArrivalOpen from '../screens/invite-arrival-open.jsx';
 import * as inviteArrivalOnboarding from '../screens/invite-arrival-onboarding.jsx';
 import * as inviteArrivalAccept from '../screens/invite-arrival-accept.jsx';
+import * as inviteArrivalWaiting from '../screens/invite-arrival-waiting.jsx';
 import * as inviteArrivalDecline from '../screens/invite-arrival-decline.jsx';
 import * as inviteArrivalDone from '../screens/invite-arrival-done.jsx';
 import * as inviteArrivalRace from '../screens/invite-arrival-race.jsx';
@@ -29,13 +31,16 @@ import * as searchResultMarina from '../screens/search-result-marina.jsx';
 import * as searchResultFooter from '../screens/search-result-footer.jsx';
 import * as searchResultNotFit from '../screens/search-result-not-fit.jsx';
 import * as searchResultMore from '../screens/search-result-more.jsx';
-import * as searchTelegramReason from '../screens/search-telegram-reason.jsx';
-import * as searchTelegram from '../screens/search-telegram.jsx';
-import * as searchTelegramFallback from '../screens/search-telegram-fallback.jsx';
-import * as searchTelegramLong from '../screens/search-telegram-long.jsx';
 import * as searchTelegramMarina from '../screens/search-telegram-marina.jsx';
-import * as searchFeedback from '../screens/search-feedback.jsx';
 import * as searchSmallNetwork from '../screens/search-small-network.jsx';
+
+import * as introductionPath from '../screens/introduction-path.jsx';
+import * as introductionPreview from '../screens/introduction-preview.jsx';
+import * as introductionWaiting from '../screens/introduction-waiting.jsx';
+import * as introductionMarina from '../screens/introduction-marina.jsx';
+import * as introductionDima from '../screens/introduction-dima.jsx';
+import * as introductionContact from '../screens/introduction-contact.jsx';
+import * as introductionFeedback from '../screens/introduction-feedback.jsx';
 import * as searchRefineAsk from '../screens/search-refine-ask.jsx';
 import * as searchRefineUser from '../screens/search-refine-user.jsx';
 import * as searchRefineResults from '../screens/search-refine-results.jsx';
@@ -66,11 +71,12 @@ import * as externalChoice from '../screens/external-choice.jsx';
 import * as externalConsent from '../screens/external-consent.jsx';
 import * as externalName from '../screens/external-name.jsx';
 import * as externalDescribe from '../screens/external-describe.jsx';
-import * as externalPreviewWarn from '../screens/external-preview-warn.jsx';
 import * as externalPreview from '../screens/external-preview.jsx';
-import * as externalDone from '../screens/external-done.jsx';
 import * as externalList from '../screens/external-list.jsx';
-import * as externalCard from '../screens/external-card.jsx';
+
+import * as closeFriendsOffer from '../screens/close-friends-offer.jsx';
+import * as closeFriendsInbox from '../screens/close-friends-inbox.jsx';
+import * as closeFriendsDone from '../screens/close-friends-done.jsx';
 
 import * as aboutOverview from '../screens/about-overview.jsx';
 import * as aboutSettings from '../screens/about-settings.jsx';
@@ -85,6 +91,7 @@ import * as aboutOptOutActive from '../screens/about-opt-out-active.jsx';
 import * as aboutTraitAdd from '../screens/about-trait-add.jsx';
 
 import * as suggestPrompt from '../screens/suggest-prompt.jsx';
+import * as suggestPreview from '../screens/suggest-preview.jsx';
 import * as suggestSent from '../screens/suggest-sent.jsx';
 import * as suggestInbox from '../screens/suggest-inbox.jsx';
 import * as suggestInboxEdit from '../screens/suggest-inbox-edit.jsx';
@@ -99,6 +106,12 @@ import * as activeRequestOleg from '../screens/active-request-oleg.jsx';
 import * as activeRequestOlegHelp from '../screens/active-request-oleg-help.jsx';
 import * as activeRequestNikitaMatch from '../screens/active-request-nikita-match.jsx';
 import * as activeRequestFound from '../screens/active-request-found.jsx';
+
+import * as rewardPick from '../screens/reward-pick.jsx';
+import * as rewardPreview from '../screens/reward-preview.jsx';
+import * as rewardMarina from '../screens/reward-marina.jsx';
+import * as balanceOverview from '../screens/balance-overview.jsx';
+import * as helpSupportTicket from '../screens/help-support-ticket.jsx';
 
 import * as edgeReturn from '../screens/edge-return.jsx';
 import * as edgeInviteDead from '../screens/edge-invite-dead.jsx';
@@ -130,6 +143,7 @@ export const scenarios = [
       onboardingAbout,
       onboardingAboutTooShort,
       onboardingAboutReply,
+      onboardingCardPreview,
       onboardingReady,
     ],
   },
@@ -140,6 +154,7 @@ export const scenarios = [
       inviteArrivalOpen,
       inviteArrivalOnboarding,
       inviteArrivalAccept,
+      inviteArrivalWaiting,
       inviteArrivalDecline,
       inviteArrivalDone,
       inviteArrivalRace,
@@ -162,12 +177,20 @@ export const scenarios = [
       searchResultFooter,
       searchResultNotFit,
       searchResultMore,
-      searchTelegramReason,
-      searchTelegram,
-      searchTelegramLong,
       searchTelegramMarina,
-      searchTelegramFallback,
-      searchFeedback,
+    ],
+  },
+  {
+    id: 'introduction',
+    title: 'Попросить о знакомстве',
+    screens: [
+      introductionPath,
+      introductionPreview,
+      introductionWaiting,
+      introductionMarina,
+      introductionDima,
+      introductionContact,
+      introductionFeedback,
     ],
   },
   {
@@ -208,18 +231,20 @@ export const scenarios = [
     ],
   },
   {
+    id: 'close-friends',
+    title: 'Близкие друзья',
+    screens: [closeFriendsOffer, closeFriendsInbox, closeFriendsDone],
+  },
+  {
     id: 'external-person',
-    title: 'Знакомый без аккаунта',
+    title: 'Могу познакомить (вне бота)',
     screens: [
       externalChoice,
       externalConsent,
       externalName,
       externalDescribe,
-      externalPreviewWarn,
       externalPreview,
-      externalDone,
       externalList,
-      externalCard,
     ],
   },
   {
@@ -244,6 +269,7 @@ export const scenarios = [
     title: 'Дополнить знакомого',
     screens: [
       suggestPrompt,
+      suggestPreview,
       suggestSent,
       suggestInbox,
       suggestInboxEdit,
@@ -266,6 +292,21 @@ export const scenarios = [
     ],
   },
   {
+    id: 'reward',
+    title: 'Награда за знакомство',
+    screens: [rewardPick, rewardPreview, rewardMarina],
+  },
+  {
+    id: 'balance',
+    title: 'Поиски и баланс',
+    screens: [balanceOverview],
+  },
+  {
+    id: 'help-support',
+    title: 'Помощь и поддержка',
+    screens: [edgeHelp, helpSupportTicket],
+  },
+  {
     id: 'edge-cases',
     title: 'Краевые случаи',
     screens: [
@@ -277,7 +318,6 @@ export const scenarios = [
       edgeExistingInvite,
       edgeRepeatStart,
       edgeNonText,
-      edgeHelp,
       edgeSettingsCmd,
       edgeSearchWhileAsking,
       edgeStaleButton,

@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyExternalCardStep } from './external-shared.js';
+import { historyExternalCardStep } from './external-shared.jsx';
 
 export const meta = {
   id: 'external-card',
