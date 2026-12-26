@@ -1,5 +1,6 @@
 import * as botEntry from '../screens/bot-entry.jsx';
 import * as onboardingWelcome from '../screens/onboarding-welcome.jsx';
+import * as onboardingGifBenefits from '../screens/onboarding-gif-benefits.jsx';
 import * as onboardingGif from '../screens/onboarding-gif.jsx';
 import * as onboardingDisplayName from '../screens/onboarding-display-name.jsx';
 import * as onboardingDisplayNameDone from '../screens/onboarding-display-name-done.jsx';
@@ -122,6 +123,7 @@ export const scenarios = [
     screens: [
       botEntry,
       onboardingWelcome,
+      onboardingGifBenefits,
       onboardingGif,
       onboardingDisplayName,
       onboardingDisplayNameDone,

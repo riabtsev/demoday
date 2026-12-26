@@ -7,7 +7,22 @@ export const WELCOME =
 export const BENEFITS_TEXT =
   'Что здесь можно найти: людей с нужным опытом среди знакомых и их связей и понятный путь, кому написать в Telegram.';
 
-/** Короткая гифка «как устроено» — 3 шага по 3 с */
+export const NETWORK_WHY = 'Зачем тебе эта сеть?';
+
+/** Вторая гифка: вступление + кейсы по кругу */
+export const BENEFIT_LEAD = 'Например ты можешь:';
+
+export const BENEFIT_CASES = [
+  'увидеть, кто из окружения подходит под запрос и почему',
+  'найти человека с нужным опытом — среди знакомых и их связей',
+  'выйти на специалиста через своих, без холодных сообщений',
+  'спросить совет у того, кто уже проходил похожий путь',
+  'найти путь в нужную компанию цепочкой взаимных знакомств',
+  'найти исполнителя или рекомендацию не из интернета, а из сети',
+  'понять, какому знакомому написать первым, чтобы дойти до человека',
+];
+
+/** Гифка «как устроено» — 3 шага по 3 с */
 export const HOW_GIF_STEP_SEC = 3;
 export const BENEFIT_GIF_STEP_SEC = 4.5;
 
@@ -28,14 +43,14 @@ export const historyWelcome = BASE;
 
 export const historyBenefits = [...BASE, { text: BENEFITS_TEXT, time: T.nikitaBenefits }];
 
-export const historyGifHow = [...historyBenefits, { animation: 'how', time: T.nikitaHow }];
+export const historyYouCan = [...BASE, { text: NETWORK_WHY, time: T.nikitaBenefits }];
 
-/** @deprecated на доске — текст вместо гифки */
-export const NETWORK_WHY = BENEFITS_TEXT;
-export const BENEFIT_LEAD = '';
-export const BENEFIT_CASES = [];
-export const historyYouCan = historyBenefits;
-export const historyGifBenefits = historyBenefits;
+export const historyGifBenefits = [
+  ...historyYouCan,
+  { animation: 'benefits', time: T.nikitaBenefits },
+];
+
+export const historyGifHow = [...historyGifBenefits, { animation: 'how', time: T.nikitaHow }];
 
 export const DISPLAY_TG_FIRST = 'Никита';
 export const DISPLAY_PUBLIC = 'Никита Л.';
