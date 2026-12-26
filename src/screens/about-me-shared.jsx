@@ -1,73 +1,193 @@
-import { ABOUT_USER_SAMPLE } from './onboarding-shared.js';
+import { chatMessages, tapButton } from '../components/story-step.js';
+import { TgBlockquote } from '../components/SearchPersonCard.jsx';
+import { ABOUT_USER_SAMPLE, DISPLAY_PUBLIC } from './onboarding-shared.js';
 
 export const ABOUT_CMD = '/about_me';
 
 export const TRAITS_SAMPLE = [
   'Продукт в финтехе',
   'Интерес: бег, настольные игры',
-  'Опыт data-driven продуктов',
+  'Ищет людей с опытом data-driven продуктов',
   'Может помочь с запуском фич и исследованиями',
 ];
 
 export const INTERVIEW_Q1 =
-  'Ты писал про финтех — больше про B2C или B2B? Одно предложение хватит.';
+  'В рассказе есть финтех. Это больше B2B или B2C? Одно предложение хватит.';
 
 export const INTERVIEW_ADDED = 'Добавил: B2B-платежи, опыт в корпоративном сегменте.';
+
+const overviewBody = (
+  <>
+    <b>Имя в поиске:</b> {DISPLAY_PUBLIC}
+    {'\n\n'}
+    <b>Твой текст</b>
+    {'\n'}
+    {ABOUT_USER_SAMPLE}
+    {'\n\n'}
+    <b>По этому тебя будут находить:</b>
+    <TgBlockquote>
+      {TRAITS_SAMPLE.map((t, index) => (
+        <span key={t}>
+          {index > 0 ? '\n' : null}· {t}
+        </span>
+      ))}
+    </TgBlockquote>
+  </>
+);
 
 export const historyAboutOverview = [
   { out: true, text: ABOUT_CMD, time: '20:01' },
   {
-    text: (
-      <>
-        <strong>Твой текст</strong>
-        <br />
-        {ABOUT_USER_SAMPLE}
-        <br />
-        <br />
-        <strong>Я понял так:</strong>
-        <ul className="search-traits">
-          {TRAITS_SAMPLE.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </>
-    ),
+    text: overviewBody,
     time: '20:01',
-    keyboardRows: [['Изменить текст', 'Поправить список'], ['Ответить на вопросы']],
-  },
-];
-
-export const historyAboutTraits = [
-  ...historyAboutOverview,
-  { out: true, text: 'Поправить список', time: '20:02' },
-  {
-    text: 'Выбери пункт:',
-    time: '20:02',
     keyboardRows: [
-      ['Продукт в финтехе'],
-      ['Интерес: бег, настолки'],
-      ['Добавить'],
-      ['← Назад'],
+      ['Изменить текст', 'Поправить список'],
+      ['Ответить на вопросы', 'Настройки'],
     ],
   },
 ];
 
-export const historyAboutInterview = [
-  ...historyAboutOverview,
-  { out: true, text: 'Ответить на вопросы', time: '20:03' },
+export const historyAboutSettings = chatMessages(
+  historyAboutOverview,
+  tapButton('Настройки', '20:02'),
   {
-    text: INTERVIEW_Q1,
+    text: (
+      <>
+        <b>Настройки</b>
+        {'\n'}
+        Имя в поиске: {DISPLAY_PUBLIC}
+      </>
+    ),
+    time: '20:02',
+    keyboardRows: [
+      ['Изменить имя'],
+      ['Заблокированные'],
+      ['Очистить историю поисков'],
+      ['Не присылать запросы знакомых'],
+      ['Удалить аккаунт'],
+      ['← Назад'],
+    ],
+  },
+);
+
+export const historyAboutEditTextStep = chatMessages(
+  historyAboutOverview,
+  tapButton('Изменить текст', '20:03'),
+  {
+    text: 'Напиши новый текст о себе одним сообщением.',
     time: '20:03',
+    keyboardRows: [['Отмена']],
+  },
+);
+
+export const historyAboutTraitsStep = chatMessages(
+  historyAboutOverview,
+  tapButton('Поправить список', '20:04'),
+  {
+    text: 'Выбери пункт:',
+    time: '20:04',
+    keyboardRows: [
+      ['Продукт в финтехе'],
+      ['Интерес: бег, настолки'],
+      ['Ищет людей с опытом data-driven'],
+      ['Может помочь с запуском фич'],
+      ['Добавить'],
+      ['← Назад'],
+    ],
+  },
+);
+
+export const historyAboutTraitEditStep = chatMessages(
+  historyAboutTraitsStep,
+  tapButton('Продукт в финтехе', '20:05'),
+  {
+    text: '«Продукт в финтехе». Что сделать?',
+    time: '20:05',
+    keyboardRows: [['Изменить', 'Удалить'], ['← Назад']],
+  },
+);
+
+export const historyAboutInterviewStep = chatMessages(
+  historyAboutOverview,
+  tapButton('Ответить на вопросы', '20:06'),
+  {
+    text: (
+      <>
+        {INTERVIEW_Q1}
+        {'\n\n'}
+        <i>Вопрос 1 из 4</i>
+      </>
+    ),
+    time: '20:06',
     keyboardRows: [['Пропустить', 'Закончить']],
   },
-];
+);
 
-export const historyAboutInterviewDone = [
-  ...historyAboutInterview,
-  { out: true, text: 'В основном B2B, платежи для бизнеса.', time: '20:04' },
+export const historyAboutInterviewDoneStep = chatMessages(
+  historyAboutOverview,
+  tapButton('Ответить на вопросы', '20:06'),
+  {
+    text: (
+      <>
+        {INTERVIEW_Q1}
+        {'\n\n'}
+        <i>Вопрос 1 из 4</i>
+      </>
+    ),
+    time: '20:06',
+  },
+  { out: true, text: 'В основном B2B, платежи для бизнеса.', time: '20:07' },
   {
     text: INTERVIEW_ADDED,
-    time: '20:04',
+    time: '20:07',
     keyboardRows: [['Ещё вопросы', 'Хватит']],
   },
-];
+);
+
+export const historyAboutChangeNameStep = chatMessages(
+  historyAboutSettings,
+  tapButton('Изменить имя', '20:08'),
+  {
+    text: 'Как показывать в поиске? Формат: имя и фамилия с инициалом.',
+    time: '20:08',
+    keyboardRows: [['Отмена']],
+  },
+);
+
+export const historyAboutClearHistoryStep = chatMessages(
+  historyAboutSettings,
+  tapButton('Очистить историю поисков', '20:09'),
+  {
+    text: 'Удалить историю поисков на сервере? Сообщения в чате останутся.',
+    time: '20:09',
+    keyboardRows: [['Очистить', 'Отмена']],
+  },
+  tapButton('Очистить', '20:09'),
+  { text: 'История поисков очищена.', time: '20:09' },
+);
+
+export const historyAboutOptOutActiveStep = chatMessages(
+  historyAboutSettings,
+  tapButton('Не присылать запросы знакомых', '20:10'),
+  {
+    text: 'Не присылать запросы «Спросить знакомых»? Включить снова можно здесь же.',
+    time: '20:10',
+    keyboardRows: [['Не присылать', 'Отмена']],
+  },
+  tapButton('Не присылать', '20:10'),
+  { text: 'Готово. Запросы знакомых больше не приходят.', time: '20:10' },
+);
+
+export const historyAboutTraitAddStep = chatMessages(
+  historyAboutTraitsStep,
+  tapButton('Добавить', '20:05'),
+  {
+    text: 'Напиши пункт списка одной фразой — чем занимаешься или чем можешь помочь.',
+    time: '20:05',
+    keyboardRows: [['Отмена']],
+  },
+);
+
+export const historyAboutTraits = historyAboutTraitsStep;
+export const historyAboutInterview = historyAboutInterviewStep;
+export const historyAboutInterviewDone = historyAboutInterviewDoneStep;

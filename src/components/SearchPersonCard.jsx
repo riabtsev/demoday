@@ -1,22 +1,49 @@
-export function SearchPersonCard({ name, badge, why, paths = [], updated = null }) {
+import { TgBlockquote, TgTime } from './telegram-format.jsx';
+
+export { TgBlockquote } from './telegram-format.jsx';
+
+export function SearchPersonCard({
+  name,
+  badge,
+  why,
+  paths = [],
+  updatedLabel = null,
+  expandableWhy = false,
+}) {
+  const whyBlock =
+    expandableWhy && why.length > 72 ? (
+      <TgBlockquote expandable>{why}</TgBlockquote>
+    ) : (
+      why
+    );
+
   return (
     <>
-      <strong>{name}</strong>
-      {badge ? (
+      <b>{name}</b>
+      {badge ? <i>{badge}</i> : null}
+      {why ? (
         <>
-          {' '}
-          <span className="search-card-badge">{badge}</span>
+          {'\n\n'}
+          {whyBlock}
         </>
       ) : null}
-      <br />
-      <br />
-      {why}
-      {paths.map((path) => (
-        <div className="search-path" key={path}>
-          Ты → {path}
-        </div>
-      ))}
-      {updated ? <div className="search-meta">Обновлено {updated}</div> : null}
+      {paths.length > 0 ? (
+        <TgBlockquote>
+          {paths.map((path, index) => (
+            <span key={path}>
+              {index > 0 ? '\n' : null}
+              Ты → {path}
+            </span>
+          ))}
+        </TgBlockquote>
+      ) : null}
+      {updatedLabel ? (
+        <>
+          {'\n'}
+          <i>Обновлено </i>
+          <TgTime>{updatedLabel}</TgTime>
+        </>
+      ) : null}
     </>
   );
 }

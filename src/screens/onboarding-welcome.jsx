@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyWelcome } from './onboarding-shared.js';
+import { historyBenefits } from './onboarding-shared.js';
 
 export const meta = {
   id: 'onboarding-welcome',
@@ -8,5 +8,5 @@ export const meta = {
 };
 
 export function Screen() {
-  return <TelegramScreen messages={historyWelcome} />;
+  return <TelegramScreen messages={historyBenefits} />;
 }

@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historySearchTelegramDraft } from './search-shared.jsx';
+import { historySearchTelegramStep } from './search-shared.jsx';
 
 export const meta = {
   id: 'search-telegram',
@@ -9,5 +9,5 @@ export const meta = {
 };
 
 export function Screen() {
-  return <TelegramScreen messages={historySearchTelegramDraft} />;
+  return <TelegramScreen messages={historySearchTelegramStep} />;
 }

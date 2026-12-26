@@ -1,5 +1,5 @@
 import { TelegramScreen } from '../components/TelegramScreen.jsx';
-import { historyRefineResults } from './search-shared.jsx';
+import { historyRefineResultsStep } from './search-shared.jsx';
 
 export const meta = {
   id: 'search-refine-results',
@@ -9,5 +9,5 @@ export const meta = {
 };
 
 export function Screen() {
-  return <TelegramScreen messages={historyRefineResults} />;
+  return <TelegramScreen messages={historyRefineResultsStep} />;
 }

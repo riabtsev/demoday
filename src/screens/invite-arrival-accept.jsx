@@ -5,14 +5,9 @@ export const meta = {
   id: 'invite-arrival-accept',
   title: 'Принять знакомство',
   clientMode: 'bot-menu',
-  notes: 'После онбординга: связь с пригласившим только после принятия (§7.1).',
+  notes: 'После онбординга: принять или отложить знакомство с пригласившим.',
 };
 
 export function Screen() {
-  return (
-    <TelegramScreen
-      messages={historyInviteArrivalAccept}
-      keyboardRows={[['Принять знакомство']]}
-    />
-  );
+  return <TelegramScreen messages={historyInviteArrivalAccept} />;
 }

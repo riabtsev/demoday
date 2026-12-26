@@ -1,6 +1,9 @@
 :root {
-  --bg-board: #f4f6f8;
+  --bg-board: #e8ecf1;
   --text-muted: #64748b;
+  --flow-card-bg: #ffffff;
+  --flow-card-border: #d8dee8;
+  --flow-accent: #2563eb;
 
   --tg-device: #ffffff;
   --tg-status-bg: #ffffff;
@@ -63,23 +66,59 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 48px;
-  padding: 40px 48px 56px;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 40px;
+  padding: 36px 40px 64px;
   box-sizing: border-box;
 }
 
 .flow-branch {
   width: max-content;
   max-width: none;
+  background: var(--flow-card-bg);
+  border: 1px solid var(--flow-card-border);
+  border-radius: 24px;
+  padding: 28px 32px 32px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 40px rgba(15, 23, 42, 0.06);
+}
+
+.flow-branch-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.flow-branch-index {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #eff6ff, #dbeafe);
+  color: #1d4ed8;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .flow-branch-title {
-  margin: 0 0 16px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #3f3f46;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.flow-track {
+  padding: 12px 8px 4px;
 }
 
 .flow-row {
@@ -92,16 +131,22 @@ body {
   width: max-content;
 }
 
-.flow-arrow {
+.flow-connector {
+  --flow-device-mid: calc(12px + 8px + 422px);
+
+  position: relative;
   flex-shrink: 0;
+  align-self: flex-start;
   display: flex;
   align-items: center;
-  align-self: center;
-  padding: 0 12px;
-  color: #9ca3af;
+  justify-content: center;
+  width: 52px;
+  height: 24px;
+  margin-top: calc(var(--flow-device-mid) - 12px);
+  color: #64748b;
 }
 
-.flow-arrow-svg {
+.flow-connector .flow-arrow-svg {
   display: block;
 }
 
@@ -115,18 +160,20 @@ body {
 
 .flow-step-label {
   margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #475569;
 }
 
 .flow-screen figcaption {
-  margin-top: 10px;
+  margin-top: 12px;
   max-width: 320px;
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #334155;
   text-align: center;
 }
 
@@ -141,6 +188,9 @@ body {
   overflow: hidden;
   background: var(--tg-device);
   border: 1px solid #cbd5e1;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 8px 28px rgba(15, 23, 42, 0.12);
 }
 
 .tg-status {
@@ -1181,6 +1231,79 @@ body {
   flex: 1;
   min-width: 0;
   white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+/* parse_mode=HTML в пузыре бота */
+.bubble-text b {
+  font-weight: 600;
+}
+
+.bubble-text i {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.bubble-text u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bubble-text .tg-blockquote {
+  display: block;
+  margin: 8px 0 4px;
+  padding: 8px 12px 8px 14px;
+  border-left: 3px solid #6ab3f3;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(106, 179, 243, 0.12) 0%, rgba(106, 179, 243, 0.04) 100%);
+  white-space: pre-wrap;
+  color: var(--tg-bubble-text);
+}
+
+.bubble-text .tg-blockquote--expandable {
+  position: relative;
+  padding-right: 28px;
+}
+
+.bubble-text .tg-blockquote--expandable::after {
+  content: '▾';
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 15px;
+  color: #5b9bd5;
+  line-height: 1;
+}
+
+.bubble-text .tg-inline-code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.07);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: #334155;
+}
+
+.bubble-text .tg-time {
+  color: var(--tg-bubble-time);
+  font-style: inherit;
+}
+
+.bubble-text .tg-spoiler {
+  border-radius: 4px;
+  padding: 0 2px;
+  background: var(--tg-bubble-text);
+  color: transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.bubble-text .tg-spoiler:hover {
+  background: rgba(106, 179, 243, 0.15);
+  color: var(--tg-bubble-text);
 }
 
 /* Monospace block — в Telegram по тапу копируется (entity code) */
@@ -1245,34 +1368,14 @@ body {
   background: #f8fafc;
 }
 
-.search-card-badge {
-  font-weight: 400;
-  color: var(--tg-text-secondary);
-  font-size: 14px;
+.inline-kb-btn--pressed {
+  background: #dbeafe;
+  color: #1d4ed8;
+  box-shadow: inset 0 0 0 1px #93c5fd;
 }
 
-.search-path {
-  margin-top: 8px;
-  font-size: 14px;
-  color: #0f766e;
-  font-weight: 500;
-}
-
-.search-meta {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--tg-text-secondary);
-}
-
-.search-traits {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.search-traits li {
-  margin-bottom: 4px;
+.inline-kb--stale .inline-kb-btn {
+  opacity: 0.55;
 }
 
 /* Footer */

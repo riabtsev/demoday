@@ -209,13 +209,17 @@ export function BubbleOut({ children, time = '12:01' }) {
   );
 }
 
-export function InlineKeyboard({ rows }) {
+export function InlineKeyboard({ rows, pressed = null, stale = false }) {
   return (
-    <div className="inline-kb">
+    <div className={`inline-kb${stale ? ' inline-kb--stale' : ''}`}>
       {rows.map((row, i) => (
         <div className="inline-kb-row" key={i}>
           {row.map((label, j) => (
-            <button type="button" className="inline-kb-btn" key={j}>
+            <button
+              type="button"
+              className={`inline-kb-btn${pressed === label ? ' inline-kb-btn--pressed' : ''}`}
+              key={j}
+            >
               {label}
             </button>
           ))}

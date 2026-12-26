@@ -1,36 +1,62 @@
 import { historyAboutReply } from './onboarding-shared.js';
-import { STORY_INVITE_LINK, STORY_INVITEE } from './invite-story.js';
+import {
+  copyInviteWaiting,
+  copySearchAfterConnect,
+  copySearchOpenEmpty,
+} from './bot-copy.jsx';
+import {
+  STORY_INVITE_LINK,
+  STORY_INVITE_LINK_ACTIVE,
+  STORY_INVITEE,
+  T,
+} from './invite-story.js';
 
 export const INVITE_LINK = STORY_INVITE_LINK;
+export const INVITE_LINK_ACTIVE = STORY_INVITE_LINK_ACTIVE;
 
-export const SEARCH_OPEN_EMPTY =
-  'Поиск уже открыт. Пока в сети никого нет — искать не через кого.';
+export const INVITE_SHARE_MESSAGE = `Собираю сеть знакомых, чтобы находить нужных людей через своих. Присоединяйся:\n${INVITE_LINK}`;
 
-export const INVITE_FIRST_PROMPT = 'Давай добавим первого знакомого, скинь ему эту ссылку.';
+export const INVITE_FIRST_PROMPT =
+  'Отправь эту ссылку знакомому. Ссылка для одного человека — для следующего сделаю новую.';
 
-export const INVITE_WAITING =
-  'Когда твой знакомый примет инвайт, он добавится в твою сеть и ты получишь доступ к его связям.';
+export const INVITE_WAITING_NOTE = copyInviteWaiting;
 
-/** Мок: username принявшего приглашение */
 export const INVITE_ACCEPTED_USERNAME = STORY_INVITEE;
 
 export const INVITE_CONNECTED = `${INVITE_ACCEPTED_USERNAME} теперь в твоей сети.`;
 
-export const SEARCH_AFTER_CONNECT =
-  'Напиши, кого ищешь, — своими словами. Достаточно описать задачу или интерес.';
+export const NETWORK_GROW_HINT =
+  'С одним знакомым в сети путей мало. Позови ещё 2–3 человек из разных кругов — поиск станет полезнее.';
 
 export const historyInviteLink = [
   ...historyAboutReply,
-  { text: SEARCH_OPEN_EMPTY, time: '16:49' },
-  { text: INVITE_FIRST_PROMPT, time: '16:49' },
-  { text: INVITE_LINK, time: '16:49', copyable: true },
+  { text: copySearchOpenEmpty, time: T.nikitaInvite },
+  { text: INVITE_FIRST_PROMPT, time: T.nikitaInvite },
+  { text: INVITE_SHARE_MESSAGE, time: T.nikitaInvite, copyable: true },
+  {
+    text: INVITE_LINK,
+    time: T.nikitaInvite,
+    copyable: true,
+    keyboardRows: [['Отправить знакомому'], ['Ещё ссылка']],
+  },
 ];
 
-/** Ссылка отправлена — висит ожидание */
-export const historyInviteWaiting = [...historyInviteLink, { text: INVITE_WAITING, time: '16:49' }];
+export const historyInviteWaiting = [
+  ...historyInviteLink,
+  { text: copyInviteWaiting, time: T.nikitaInvite },
+];
+
+export const historyOnboardingMenuOpen = [
+  ...historyAboutReply,
+  { text: copySearchOpenEmpty, time: T.nikitaInvite },
+  { text: INVITE_FIRST_PROMPT, time: T.nikitaInvite },
+  { text: INVITE_SHARE_MESSAGE, time: T.nikitaInvite, copyable: true },
+  { text: copyInviteWaiting, time: T.nikitaInvite },
+];
 
 export const historyInviteAccepted = [
   ...historyInviteWaiting,
-  { text: INVITE_CONNECTED, time: '17:18' },
-  { text: SEARCH_AFTER_CONNECT, time: '17:18' },
+  { text: INVITE_CONNECTED, time: T.inviteAccepted },
+  { text: NETWORK_GROW_HINT, time: T.inviteAccepted, keyboardRows: [['Пригласить ещё']] },
+  { text: copySearchAfterConnect, time: T.inviteAccepted },
 ];

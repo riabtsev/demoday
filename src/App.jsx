@@ -2,9 +2,9 @@ import { Fragment } from 'react';
 import { TelegramPreview } from './components/TelegramPreview.jsx';
 import { scenarios } from './scenarios/index.js';
 
-function FlowArrowRight() {
+function FlowConnector() {
   return (
-    <div className="flow-arrow" aria-hidden>
+    <div className="flow-connector" aria-hidden>
       <svg className="flow-arrow-svg" viewBox="0 0 40 24" width="40" height="24">
         <line x1="2" y1="12" x2="28" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path
@@ -38,16 +38,21 @@ function FlowScreen({ mod, step }) {
 export default function App() {
   return (
     <div className="board">
-      {scenarios.map((sc) => (
+      {scenarios.map((sc, branchIndex) => (
         <section className="flow-branch" key={sc.id}>
-          <h2 className="flow-branch-title">{sc.title}</h2>
-          <div className="flow-row">
-            {sc.screens.map((mod, i) => (
-              <Fragment key={mod.meta.id}>
-                {i > 0 ? <FlowArrowRight /> : null}
-                <FlowScreen mod={mod} step={i + 1} />
-              </Fragment>
-            ))}
+          <header className="flow-branch-header">
+            <span className="flow-branch-index">{branchIndex + 1}</span>
+            <h2 className="flow-branch-title">{sc.title}</h2>
+          </header>
+          <div className="flow-track">
+            <div className="flow-row">
+              {sc.screens.map((mod, i) => (
+                <Fragment key={mod.meta.id}>
+                  {i > 0 ? <FlowConnector /> : null}
+                  <FlowScreen mod={mod} step={i + 1} />
+                </Fragment>
+              ))}
+            </div>
           </div>
         </section>
       ))}

@@ -5,7 +5,7 @@ export const meta = {
   id: 'invite-waiting',
   title: 'Ждём принятия',
   clientMode: 'bot-menu',
-  notes: 'После ссылки — сообщение об ожидании, висит до принятия инвайта.',
+  notes: 'После ссылки — ожидание, пока знакомый не примет приглашение.',
 };
 
 export function Screen() {

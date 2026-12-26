@@ -3,7 +3,7 @@ import { historyDeferredRetry } from './search-fail-shared.js';
 
 export const meta = {
   id: 'search-deferred-retry',
-  title: 'Повтор после инвайта',
+  title: 'Повтор после приглашения',
   clientMode: 'bot-menu',
   notes: 'Запрос не потерян, Марина приняла приглашение.',
 };

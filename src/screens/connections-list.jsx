@@ -3,7 +3,7 @@ import { historyConnectionsList } from './connections-shared.js';
 
 export const meta = {
   id: 'connections-list',
-  title: '/connections',
+  title: 'Мои знакомые',
   clientMode: 'bot-menu',
 };
 

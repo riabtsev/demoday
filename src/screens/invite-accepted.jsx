@@ -5,7 +5,7 @@ export const meta = {
   id: 'invite-accepted',
   title: 'Приглашение принято',
   clientMode: 'bot-menu',
-  notes: 'После принятия инвайта: @username в сети.',
+  notes: 'После принятия приглашения: знакомый в сети.',
 };
 
 export function Screen() {
