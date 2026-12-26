@@ -39,7 +39,6 @@ export const historyIntroWaitingStep = chatMessages(
   {
     text: `Знакомство с ${DIMA_LABEL}. Ждём ответ до 29 декабря, 18:20.`,
     time: '18:20',
-    keyboardRows: [['Отозвать']],
   },
 );
 

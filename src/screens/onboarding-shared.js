@@ -57,7 +57,7 @@ export const DISPLAY_TG_FIRST = 'Никита';
 export const DISPLAY_PUBLIC = 'Никита Л.';
 
 export const displayNamePromptText = (_tgFirst, displayName) =>
-  `Так будет выглядеть твоё имя в поиске — ${displayName}. Видеть его смогут знакомые, их знакомые и ещё один круг людей.`;
+  `Так тебя будет видно в сети — ${displayName}.`;
 
 export const displayNameAckText = (displayName) => `Готово, в поиске ты — ${displayName}`;
 

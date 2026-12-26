@@ -110,24 +110,8 @@ export const historyConnectionsInvitesStep = chatMessages(
     text: `Новая ссылка, создана 26 дек\n${INVITE_LINK_ACTIVE}`,
     time: '19:05',
     copyable: true,
-    keyboardRows: [['Скопировать', 'Отозвать'], ['← К списку']],
+    keyboardRows: [['Скопировать'], ['← К списку']],
   },
-);
-
-export const historyConnectionsRevokeStep = chatMessages(
-  historyConnectionsInvitesStep,
-  tapButton('Отозвать', '19:06'),
-  {
-    text: 'Отозвать это приглашение? По ссылке нельзя будет его принять.',
-    time: '19:06',
-    keyboardRows: [['Отозвать', 'Отмена']],
-  },
-);
-
-export const historyConnectionsRevokeDoneStep = chatMessages(
-  historyConnectionsRevokeStep,
-  tapButton('Отозвать', '19:06'),
-  { text: REVOKE_DONE, time: '19:06' },
 );
 
 export const historyConnectionsBlockedStep = chatMessages(
@@ -153,4 +137,7 @@ export const historyConnectionsUnblockStep = chatMessages(
 export const historyConnectionsMarina = historyConnectionsMarinaStep;
 export const historyConnectionsRemove = historyConnectionsRemoveStep;
 export const historyConnectionsBlock = historyConnectionsBlockStep;
+export const historyConnectionsRevokeStep = historyConnectionsInvitesStep;
+export const historyConnectionsRevokeDoneStep = historyConnectionsInvitesStep;
+
 export const historyConnectionsInvites = historyConnectionsInvitesStep;

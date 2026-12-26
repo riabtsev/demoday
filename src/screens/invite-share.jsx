@@ -3,7 +3,7 @@ import { historyInviteLink } from './invite-shared.js';
 
 export const meta = {
   id: 'invite-share',
-  title: 'Ссылка для друга',
+  title: 'Ссылка',
   clientMode: 'bot-menu',
   notes: 'Сразу после онбординга: одна фраза + ссылка в формате code (тап → копирование).',
 };

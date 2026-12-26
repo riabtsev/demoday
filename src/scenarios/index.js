@@ -12,6 +12,8 @@ import * as onboardingCardPreview from '../screens/onboarding-card-preview.jsx';
 import * as onboardingReady from '../screens/onboarding-ready.jsx';
 
 import * as inviteShare from '../screens/invite-share.jsx';
+import * as inviteUsername from '../screens/invite-username.jsx';
+import * as inviteUsernameConfirm from '../screens/invite-username-confirm.jsx';
 import * as inviteWaiting from '../screens/invite-waiting.jsx';
 import * as inviteConfirm from '../screens/invite-confirm.jsx';
 import * as inviteAccepted from '../screens/invite-accepted.jsx';
@@ -61,8 +63,6 @@ import * as connectionsBlock from '../screens/connections-block.jsx';
 import * as connectionsInvites from '../screens/connections-invites.jsx';
 import * as connectionsBlocked from '../screens/connections-blocked.jsx';
 import * as connectionsUnblock from '../screens/connections-unblock.jsx';
-import * as connectionsRevoke from '../screens/connections-revoke.jsx';
-import * as connectionsRevokeDone from '../screens/connections-revoke-done.jsx';
 import * as connectionsRemoveDone from '../screens/connections-remove-done.jsx';
 import * as connectionsBlockDone from '../screens/connections-block-done.jsx';
 import * as edgeReport from '../screens/edge-report.jsx';
@@ -163,7 +163,14 @@ export const scenarios = [
   {
     id: 'add-acquaintances',
     title: 'После онбординга: пригласить знакомого',
-    screens: [inviteShare, inviteWaiting, inviteConfirm, inviteAccepted],
+    screens: [
+      inviteShare,
+      inviteUsername,
+      inviteUsernameConfirm,
+      inviteWaiting,
+      inviteConfirm,
+      inviteAccepted,
+    ],
   },
   {
     id: 'search-first',
@@ -224,8 +231,6 @@ export const scenarios = [
       connectionsBlock,
       connectionsBlockDone,
       connectionsInvites,
-      connectionsRevoke,
-      connectionsRevokeDone,
       connectionsBlocked,
       connectionsUnblock,
     ],

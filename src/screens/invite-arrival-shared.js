@@ -68,10 +68,9 @@ export const historyInviteArrivalOnboarding = [
   { text: copyAboutAckMore, time: T.marinaDone },
 ];
 
-export const INVITE_ARRIVAL_ACCEPT_PROMPT =
-  'Добавить Никиту в знакомые? Он увидит твоё имя и подтвердит, что приглашал именно тебя. После этого вы сможете писать друг другу в Telegram. Показ путей через тебя настраивается отдельно.';
+export const INVITE_ARRIVAL_ACCEPT_PROMPT = 'Добавить Никиту в знакомые?';
 
-export const INVITE_ARRIVAL_ACCEPT_USER = 'Принять приглашение';
+export const INVITE_ARRIVAL_ACCEPT_USER = 'Добавить';
 export const INVITE_ARRIVAL_LATER_USER = 'Позже';
 export const INVITE_ARRIVAL_DECLINE_USER = 'Отклонить';
 
@@ -83,21 +82,24 @@ export const INVITE_ARRIVAL_CONNECTED = 'Никита теперь в твоих
 export const INVITE_ARRIVAL_DECLINED =
   'Ок. Знакомство можно принять позже — в разделе «Мои знакомые» появится приглашение.';
 
+const inviteArrivalConnectPrompt = {
+  text: INVITE_ARRIVAL_ACCEPT_PROMPT,
+  time: T.marinaDone,
+};
+
 export const historyInviteArrivalAccept = [
   ...historyInviteArrivalOnboarding,
   {
-    text: INVITE_ARRIVAL_ACCEPT_PROMPT,
-    time: T.marinaDone,
-    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_LATER_USER, INVITE_ARRIVAL_DECLINE_USER]],
+    ...inviteArrivalConnectPrompt,
+    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_LATER_USER]],
   },
 ];
 
 export const historyInviteArrivalDecline = [
   ...historyInviteArrivalOnboarding,
   {
-    text: INVITE_ARRIVAL_ACCEPT_PROMPT,
-    time: T.marinaDone,
-    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_LATER_USER, INVITE_ARRIVAL_DECLINE_USER]],
+    ...inviteArrivalConnectPrompt,
+    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_DECLINE_USER]],
   },
   { tap: INVITE_ARRIVAL_DECLINE_USER, time: T.marinaAccept },
   { text: INVITE_ARRIVAL_DECLINED, time: T.marinaAccept },
@@ -106,11 +108,7 @@ export const historyInviteArrivalDecline = [
 export const historyInviteArrivalWaiting = [
   ...historyInviteArrivalAccept,
   { tap: INVITE_ARRIVAL_ACCEPT_USER, time: T.marinaAccept },
-  {
-    text: INVITE_ARRIVAL_WAITING,
-    time: T.marinaAccept,
-    keyboardRows: [['Отозвать ответ']],
-  },
+  { text: INVITE_ARRIVAL_WAITING, time: T.marinaAccept },
 ];
 
 export const historyInviteArrivalDone = [

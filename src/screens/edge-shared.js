@@ -60,9 +60,9 @@ export const historyEdgeAlreadyConnected = [
 export const historyEdgeExistingUserInvite = [
   { out: true, text: `/start ${STORY_INVITE_TOKEN}`, time: '14:00' },
   {
-    text: 'Добавить Никиту в знакомые? После этого вы сможете искать людей через знакомых друг друга.',
+    text: 'Добавить Никиту в знакомые?',
     time: '14:00',
-    keyboardRows: [['Принять приглашение']],
+    keyboardRows: [['Добавить']],
   },
   { tap: INVITE_ARRIVAL_ACCEPT_USER, time: '14:01' },
   { text: '@nikita_l теперь в твоей сети.', time: '14:01' },
