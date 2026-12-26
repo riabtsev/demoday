@@ -1,65 +1,56 @@
+import { Fragment } from 'react';
 import { TelegramPreview } from './components/TelegramPreview.jsx';
 import { scenarios } from './scenarios/index.js';
 
-function ScreenCard({ step, mod }) {
-  const { meta, Screen } = mod;
+function FlowArrowRight() {
   return (
-    <article className="screen-card" id={meta.id}>
-      <header className="screen-card-header">
-        <span className="step-num">Шаг {step}</span>
-        <h2>{meta.title}</h2>
-        <code className="screen-id">{meta.id}</code>
-      </header>
-      {meta.notes ? <p className="screen-notes">{meta.notes}</p> : null}
-      <TelegramPreview>
+    <div className="flow-arrow" aria-hidden>
+      <svg className="flow-arrow-svg" viewBox="0 0 40 24" width="40" height="24">
+        <line x1="2" y1="12" x2="28" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path
+          d="M24 6 L34 12 L24 18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function FlowScreen({ mod, step }) {
+  const { meta, Screen } = mod;
+  const mode = meta.clientMode ?? 'chat';
+
+  return (
+    <figure className="flow-screen">
+      <div className="flow-step-label">{step}</div>
+      <TelegramPreview mode={mode} scrollKey={meta.id}>
         <Screen />
       </TelegramPreview>
-    </article>
+      <figcaption>{meta.title}</figcaption>
+    </figure>
   );
 }
 
 export default function App() {
-  let globalStep = 0;
-
   return (
-    <div className="storyboard">
-      <aside className="toc">
-        <div className="toc-title">Сценарии</div>
-        {scenarios.map((sc) => (
-          <div className="toc-scenario" key={sc.id}>
-            <a className="toc-scenario-link" href={`#scenario-${sc.id}`}>
-              {sc.title}
-            </a>
-            <ul>
-              {sc.screens.map((mod) => (
-                <li key={mod.meta.id}>
-                  <a href={`#${mod.meta.id}`}>{mod.meta.title}</a>
-                </li>
-              ))}
-            </ul>
+    <div className="board">
+      {scenarios.map((sc) => (
+        <section className="flow-branch" key={sc.id}>
+          <h2 className="flow-branch-title">{sc.title}</h2>
+          <div className="flow-row">
+            {sc.screens.map((mod, i) => (
+              <Fragment key={mod.meta.id}>
+                {i > 0 ? <FlowArrowRight /> : null}
+                <FlowScreen mod={mod} step={i + 1} />
+              </Fragment>
+            ))}
           </div>
-        ))}
-      </aside>
-
-      <main className="storyboard-main">
-        <header className="board-header">
-          <h1>Социальный граф · prototype_64:04</h1>
-          <p>Моки экранов Telegram — скролл сверху вниз, как снимки подряд.</p>
-        </header>
-
-        {scenarios.map((sc) => (
-          <section className="scenario-section" key={sc.id} id={`scenario-${sc.id}`}>
-            <h2 className="scenario-heading">{sc.title}</h2>
-            <div className="screen-stack">
-              {sc.screens.map((mod) => {
-                globalStep += 1;
-                const step = globalStep;
-                return <ScreenCard key={mod.meta.id} step={step} mod={mod} />;
-              })}
-            </div>
-          </section>
-        ))}
-      </main>
+        </section>
+      ))}
     </div>
   );
 }

@@ -1,26 +1,49 @@
-import { BubbleIn, BubbleOut, InlineKeyboard } from './telegram-ui.jsx';
+import { BubbleAnimation, BubbleIn, BubbleOut, InlineKeyboard } from './telegram-ui.jsx';
 
-/**
- * Standard layout for a mock state: bot/user bubbles + optional inline keyboard.
- */
 export function TelegramScreen({ messages = [], keyboardRows = null }) {
+  const lastBotIndex = messages.reduce((idx, m, i) => (!m.out ? i : idx), -1);
+
   return (
     <>
-      <div className="tg-chat">
-        {messages.map((m, i) =>
-          m.out ? (
+      {messages.map((m, i) => {
+        const attachKb = keyboardRows && i === lastBotIndex;
+
+        if (m.out) {
+          return (
             <BubbleOut key={i} time={m.time}>
               {m.text}
             </BubbleOut>
-          ) : (
-            <BubbleIn key={i} time={m.time}>
-              {m.text}
-              {m.extra}
+          );
+        }
+
+        if (m.animation) {
+          const variant = m.animation === true ? 'how' : m.animation;
+          return <BubbleAnimation key={i} time={m.time} variant={variant} />;
+        }
+
+        if (m.copyable) {
+          return (
+            <BubbleIn
+              key={i}
+              time={m.time}
+              footer={attachKb ? <InlineKeyboard rows={keyboardRows} /> : null}
+            >
+              <span className="tg-copyable">{m.text}</span>
             </BubbleIn>
-          ),
-        )}
-      </div>
-      {keyboardRows ? <InlineKeyboard rows={keyboardRows} /> : null}
+          );
+        }
+
+        return (
+          <BubbleIn
+            key={i}
+            time={m.time}
+            footer={attachKb ? <InlineKeyboard rows={keyboardRows} /> : null}
+          >
+            {m.text}
+            {m.extra}
+          </BubbleIn>
+        );
+      })}
     </>
   );
 }
