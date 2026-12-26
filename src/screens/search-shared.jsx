@@ -14,6 +14,7 @@ import {
   IGOR_LABEL,
   MARINA_LABEL,
   OLEG_LABEL,
+  BMW_MECHANIC_LABEL,
   QUERY_BMW,
   QUERY_COFFEE,
   QUERY_REFINE,
@@ -67,7 +68,7 @@ export function resultDima(time = '18:12') {
     text: (
       <SearchPersonCard
         name={DIMA_LABEL}
-        why="Открыл кофейню в Астане с нуля, вёл закупки и подрядчиков, работает с 2023 года."
+        why="Открыл кофейню в Астане. Занимался закупками и работал с подрядчиками."
         paths={['Марина → Дима', 'Олег → Дима']}
         updatedLabel="15 ноября 2026"
       />
@@ -97,7 +98,7 @@ export function resultMarinaDirect(time = '18:12') {
       <SearchPersonCard
         name={MARINA_LABEL}
         badge=" — твоя знакомая"
-        why="Закупала кофе для сети магазинов. Может подсказать по поставщикам."
+        why="Закупает кофе для сети магазинов. Знает поставщиков."
         paths={[]}
       />
     ),
@@ -110,9 +111,9 @@ export function resultIgorBmw(time = '18:21') {
   return {
     text: (
       <SearchPersonCard
-        name={IGOR_LABEL}
-        why="Автомеханик, BMW, Казань. Делает ТО и сложный ремонт."
-        paths={['Олег → Игорь']}
+        name={BMW_MECHANIC_LABEL}
+        why="Делает ТО и сложный ремонт иномарок."
+        paths={['Олег → знакомый механик']}
       />
     ),
     time,
@@ -241,25 +242,21 @@ export const historySearchTelegramReasonStep = chatMessages(
   resultDima(),
   tapButton('Через Марину', '18:13'),
   {
-    text: 'Добавить в сообщение, зачем тебе Дима?',
+    text: 'Хочешь объяснить Марине, почему хочешь познакомиться с Димой?',
     time: '18:13',
-    keyboardRows: [['Добавить', 'Без причины'], ['Отмена']],
+    keyboardRows: [['Добавить пояснение', 'Без пояснения'], ['Отмена']],
   },
 );
 
 export const historySearchTelegramDraftStep = chatMessages(
-  searchQueryOnly,
-  resultDima(),
-  tapButton('Через Марину', '18:13'),
-  tapButton('Добавить', '18:13'),
+  historySearchTelegramReasonStep,
+  tapButton('Добавить пояснение', '18:13'),
   {
     text: (
       <>
         Вот текст для Марины. <i>Поправь перед отправкой.</i>
         {'\n\n'}
         <TgBlockquote>{TELEGRAM_VIA_MARINA_WITH_REASON}</TgBlockquote>
-        {'\n\n'}
-        <i>{TELEGRAM_DIMA_HINT}</i>
       </>
     ),
     time: '18:13',
@@ -268,14 +265,12 @@ export const historySearchTelegramDraftStep = chatMessages(
 );
 
 export const historySearchTelegramFallbackStep = chatMessages(
-  searchQueryOnly,
-  resultDima(),
-  tapButton('Через Марину', '18:13'),
-  tapButton('Без причины', '18:13'),
+  historySearchTelegramReasonStep,
+  tapButton('Без пояснения', '18:13'),
   {
     text: (
       <>
-        У Марины нет username — вставь текст вручную.
+        Не могу открыть чат с Мариной. Скопируй текст и вставь его в вашу переписку.
         {'\n\n'}
         <TgBlockquote>{TELEGRAM_VIA_MARINA_SOFT}</TgBlockquote>
       </>

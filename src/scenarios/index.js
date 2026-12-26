@@ -12,6 +12,7 @@ import * as onboardingReady from '../screens/onboarding-ready.jsx';
 
 import * as inviteShare from '../screens/invite-share.jsx';
 import * as inviteWaiting from '../screens/invite-waiting.jsx';
+import * as inviteConfirm from '../screens/invite-confirm.jsx';
 import * as inviteAccepted from '../screens/invite-accepted.jsx';
 import * as inviteArrivalOpen from '../screens/invite-arrival-open.jsx';
 import * as inviteArrivalOnboarding from '../screens/invite-arrival-onboarding.jsx';
@@ -97,8 +98,6 @@ import * as activeRequestSent from '../screens/active-request-sent.jsx';
 import * as activeRequestOleg from '../screens/active-request-oleg.jsx';
 import * as activeRequestOlegHelp from '../screens/active-request-oleg-help.jsx';
 import * as activeRequestNikitaMatch from '../screens/active-request-nikita-match.jsx';
-import * as activeRequestForward from '../screens/active-request-forward.jsx';
-import * as activeRequestForwardInbox from '../screens/active-request-forward-inbox.jsx';
 import * as activeRequestFound from '../screens/active-request-found.jsx';
 
 import * as edgeReturn from '../screens/edge-return.jsx';
@@ -149,7 +148,7 @@ export const scenarios = [
   {
     id: 'add-acquaintances',
     title: 'После онбординга: пригласить знакомого',
-    screens: [inviteShare, inviteWaiting, inviteAccepted],
+    screens: [inviteShare, inviteWaiting, inviteConfirm, inviteAccepted],
   },
   {
     id: 'search-first',
@@ -263,8 +262,6 @@ export const scenarios = [
       activeRequestOleg,
       activeRequestOlegHelp,
       activeRequestNikitaMatch,
-      activeRequestForward,
-      activeRequestForwardInbox,
       activeRequestFound,
     ],
   },

@@ -3,9 +3,9 @@ import { historyInviteArrivalAccept } from './invite-arrival-shared.js';
 
 export const meta = {
   id: 'invite-arrival-accept',
-  title: 'Принять знакомство',
+  title: 'Добавить в знакомые',
   clientMode: 'bot-menu',
-  notes: 'После онбординга: принять или отложить знакомство с пригласившим.',
+  notes: 'После онбординга: добавить, отложить или отклонить приглашение.',
 };
 
 export function Screen() {

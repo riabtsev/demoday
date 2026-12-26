@@ -17,7 +17,7 @@ export const TRAITS_SAMPLE = [
 ];
 
 export const INTERVIEW_Q1 =
-  'В рассказе есть кофейня. Ты уже что-то открывал или пока только планируешь?';
+  'У тебя уже есть опыт открытия кофейни или это пока в планах?';
 
 export const INTERVIEW_ADDED = 'Добавил: пока планирует, интересуется небольшим форматом у дома.';
 
@@ -154,7 +154,7 @@ export const historyAboutChangeNameStep = chatMessages(
   historyAboutSettings,
   tapButton('Изменить имя', '20:08'),
   {
-    text: 'Как показывать в поиске? Формат: имя и фамилия с инициалом.',
+    text: 'Напиши имя и первую букву фамилии. Например, Ник Л.',
     time: '20:08',
     keyboardRows: [['Отмена']],
   },

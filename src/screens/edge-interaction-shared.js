@@ -19,8 +19,7 @@ ${BOT_MENU_COMMANDS.map((c) => `${c.command} — ${c.title}`).join('\n')}
 export const SETTINGS_ROUTER =
   'Настройки — в разделе «О себе» → Настройки: имя, история, запросы знакомых, удаление аккаунта.';
 
-export const SEARCH_WHILE_ASKING =
-  'Ты отвечаешь на вопрос обо мне. Это новый поиск или ответ?';
+export const SEARCH_WHILE_ASKING = 'Это ответ для профиля или новый поиск?';
 
 export const STALE_BUTTON =
   'Этот поиск уже завершён. Напиши новый запрос или нажми «Уточнить» под свежей выдачей.';
@@ -29,8 +28,7 @@ export const REPORT_PROMPT = 'Что не так? Опиши коротко — 
 
 export const REPORT_SENT = 'Спасибо, принял. Разберёмся.';
 
-export const FEEDBACK_PROMPT =
-  'Помог найти? Ответь, только если удобно — для статистики, без напоминаний.';
+export const FEEDBACK_PROMPT = 'Получилось написать Марине?';
 
 export const historyHelp = [
   { out: true, text: '/help', time: '21:05' },
@@ -48,7 +46,7 @@ export const historySearchWhileAskingStep = chatMessages(
   {
     text: SEARCH_WHILE_ASKING,
     time: '20:07',
-    keyboardRows: [['Новый поиск', 'Ответ на вопрос']],
+    keyboardRows: [['Искать'], ['В профиль'], ['Отмена']],
   },
 );
 
@@ -86,6 +84,6 @@ export const historyFeedbackOptionalStep = chatMessages(
   {
     text: FEEDBACK_PROMPT,
     time: '18:14',
-    keyboardRows: [['Да, написал'], ['Нет, ещё ищу'], ['Не сейчас']],
+    keyboardRows: [['Да'], ['Пока нет'], ['Пропустить']],
   },
 );

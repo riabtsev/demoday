@@ -1,3 +1,4 @@
+import { chatMessages, tapButton } from '../components/story-step.js';
 import { historyAboutReply } from './onboarding-shared.js';
 import {
   copyInviteWaiting,
@@ -22,6 +23,12 @@ export const INVITE_FIRST_PROMPT =
 export const INVITE_WAITING_NOTE = copyInviteWaiting;
 
 export const INVITE_ACCEPTED_USERNAME = STORY_INVITEE;
+
+export const INVITE_RESPONDED_PROMPT = `${INVITE_ACCEPTED_USERNAME} приняла приглашение. Добавить её в знакомые?`;
+
+export const INVITE_ADD_MARINA_LABEL = 'Добавить Марину';
+
+export const INVITE_WRONG_PERSON_LABEL = 'Это другой человек';
 
 export const INVITE_CONNECTED = `${INVITE_ACCEPTED_USERNAME} теперь в твоей сети.`;
 
@@ -54,9 +61,19 @@ export const historyOnboardingMenuOpen = [
   { text: copyInviteWaiting, time: T.nikitaInvite },
 ];
 
-export const historyInviteAccepted = [
+export const historyInviteResponded = [
   ...historyInviteWaiting,
+  {
+    text: INVITE_RESPONDED_PROMPT,
+    time: T.inviteAccepted,
+    keyboardRows: [[INVITE_ADD_MARINA_LABEL], [INVITE_WRONG_PERSON_LABEL]],
+  },
+];
+
+export const historyInviteAccepted = chatMessages(
+  historyInviteResponded,
+  tapButton(INVITE_ADD_MARINA_LABEL, T.inviteAccepted),
   { text: INVITE_CONNECTED, time: T.inviteAccepted },
   { text: NETWORK_GROW_HINT, time: T.inviteAccepted, keyboardRows: [['Пригласить ещё']] },
   { text: copySearchAfterConnect, time: T.inviteAccepted },
-];
+);

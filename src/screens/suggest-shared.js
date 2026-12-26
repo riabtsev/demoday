@@ -6,7 +6,7 @@ import { historyConnectionsMarinaStep } from './connections-shared.js';
 export const SUGGEST_SENT =
   'Отправил Марине. Появится в поиске, если она согласится.';
 
-export const SUGGEST_TEXT = 'Отлично разбирается в закупках.';
+export const SUGGEST_TEXT = 'Помогает выбрать поставщиков кофе.';
 
 export const SUGGEST_ACCEPTED_NIKITA =
   'Марина приняла. Теперь её найдут и по закупкам.';
@@ -29,12 +29,12 @@ export const historySuggestInboxMarina = [
   {
     text: copySuggestInbox(HERO_NAME, SUGGEST_TEXT),
     time: '19:21',
-    keyboardRows: [['Принять', 'Изменить'], ['Отклонить']],
+    keyboardRows: [['Добавить в профиль', 'Изменить'], ['Отклонить']],
   },
 ];
 
 export const historySuggestInboxEditStep = chatMessages(
-  [{ text: copySuggestInbox(HERO_NAME, SUGGEST_TEXT), time: '19:21' }],
+  ...historySuggestInboxMarina,
   tapButton('Изменить', '19:22'),
   {
     text: 'Как записать?',
@@ -44,7 +44,7 @@ export const historySuggestInboxEditStep = chatMessages(
 );
 
 export const historySuggestDeclinedMarinaStep = chatMessages(
-  [{ text: copySuggestInbox(HERO_NAME, SUGGEST_TEXT), time: '19:21' }],
+  ...historySuggestInboxMarina,
   tapButton('Отклонить', '19:22'),
   { text: 'Не добавляю.', time: '19:22' },
 );

@@ -24,7 +24,11 @@ export const FAIL_PATH_GONE = 'Через Марину к Диме больше 
 export const historyFailEmptyNetwork = [
   { text: copySearchOpenEmpty, time: '16:50' },
   { out: true, text: QUERY_COFFEE, time: '16:51' },
-  { text: copyFailEmptyNetwork, time: '16:51', keyboardRows: [['Пригласить']] },
+  {
+    text: copyFailEmptyNetwork,
+    time: '16:51',
+    keyboardRows: [['Сохранить', 'Не сохранять'], ['Пригласить знакомого']],
+  },
 ];
 
 export const historyFailNoMatchStep = [
@@ -63,13 +67,18 @@ export const historyFailPathGoneStep = chatMessages(
   },
 );
 
-export const historyDeferredRetry = chatMessages(historyFailEmptyNetwork, [
+export const DEFERRED_SAVED = 'Сохранил запрос. Напомню, когда в сети появится знакомый.';
+
+export const historyDeferredRetry = chatMessages(
+  historyFailEmptyNetwork,
+  tapButton('Сохранить', T.nikitaInvite),
+  { text: DEFERRED_SAVED, time: T.nikitaInvite },
   {
     text: copyDeferredRetryOffer(QUERY_DEFERRED),
     time: T.inviteAccepted,
     keyboardRows: [['Повторить поиск']],
   },
-]);
+);
 
 export const historyFailNoMatch = historyFailNoMatchStep;
 export const historyFailPathGone = historyFailPathGoneStep;

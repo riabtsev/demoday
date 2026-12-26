@@ -3,7 +3,7 @@ import { historyInviteArrivalDecline } from './invite-arrival-shared.js';
 
 export const meta = {
   id: 'invite-arrival-decline',
-  title: 'Не сейчас',
+  title: 'Отклонить',
   clientMode: 'chat',
 };
 

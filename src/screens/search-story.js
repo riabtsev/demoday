@@ -8,6 +8,8 @@ export const MARINA_LABEL = 'Марина П.';
 export const OLEG_LABEL = 'Олег Т.';
 export const DIMA_LABEL = 'Дима С.';
 export const IGOR_LABEL = 'Игорь, без аккаунта';
+/** В выдаче поиска — без личного имени (карточка без аккаунта не светим в чужом поиске) */
+export const BMW_MECHANIC_LABEL = 'Механик, BMW (Казань)';
 export const EXTERNAL_COFFEE_LABEL = 'Владелица кофейни';
 
 export const QUERY_COFFEE = 'Хочу открыть кофейню, с кем поговорить?';

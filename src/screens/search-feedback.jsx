@@ -3,7 +3,7 @@ import { historyFeedbackOptionalStep } from './edge-interaction-shared.js';
 
 export const meta = {
   id: 'search-feedback',
-  title: 'Помог найти?',
+  title: 'Написал Марине?',
   clientMode: 'bot-menu',
 };
 

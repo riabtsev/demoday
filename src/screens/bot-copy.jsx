@@ -23,7 +23,7 @@ export const copySearchFooterRefine = (
 
 export const copySearchFooterRefineHint = (
   <>
-    <i>Это новый поиск. Чтобы продолжить прошлый, нажми «Уточнить».</i>
+    <i>Я учёл город. Чтобы добавить ещё одно условие, нажми «Уточнить».</i>
   </>
 );
 
@@ -87,7 +87,7 @@ export const copyDeleteAccountWarn = (
     <b>Удалится без восстановления:</b>
     <TgBlockquote>
       {`профиль и тексты о себе
-знакомые и внешние карточки
+связи с людьми и созданные тобой карточки
 история поисков
 неиспользованные приглашения`}
     </TgBlockquote>
@@ -97,20 +97,20 @@ export const copyDeleteAccountWarn = (
 
 export const copyInviteWaiting = (
   <>
-    Когда знакомый перейдёт по ссылке, он появится в твоей сети — и откроются его знакомые.
+    Когда вы оба подтвердите знакомство, сможете искать людей через знакомых друг друга.
   </>
 );
 
 export const copyFailEmptyNetwork = (
   <>
-    Пока в сети никого нет, <b>искать не через кого</b>. Пригласи знакомого — повторю поиск.
+    Пока искать не через кого. Сохранить запрос до первого знакомства, максимум на 7 дней?
   </>
 );
 
 export function copyDeferredRetryOffer(query) {
   return (
     <>
-      Марина приняла приглашение. Повторить поиск «<i>{query}</i>»?
+      Теперь можно искать. Повторить сохранённый запрос «<i>{query}</i>»?
     </>
   );
 }
@@ -126,8 +126,8 @@ export function copyActiveOlegInbox(heroName = HERO_NAME) {
 export function copyActiveForwardInbox() {
   return (
     <>
-      <b>Олег</b> передаёт вопрос от своего знакомого:
-      <TgBlockquote>того, кто ходил на Эльбрус</TgBlockquote>
+      <b>Олег</b> передал вопрос знакомого:
+      <TgBlockquote>Кто ходил на Эльбрус?</TgBlockquote>
     </>
   );
 }
@@ -145,7 +145,7 @@ export function copyPersonMarinaBody() {
 export function copySuggestPrompt(name = MARINA_LABEL) {
   return (
     <>
-      <b>{name}</b>. Что о ней добавить?
+      Предложи дополнение к профилю {name}. Перед отправкой ты сможешь проверить текст.
     </>
   );
 }

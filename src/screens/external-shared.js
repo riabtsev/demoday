@@ -64,13 +64,13 @@ export const historyExternalPreviewWarnStep = chatMessages(
   {
     text: copyExternalPrivacyWarn(),
     time: '19:12',
-    keyboardRows: [['Сделать общее', 'Оставить как есть'], ['Отмена']],
+    keyboardRows: [['Убрать подробности', 'Оставить как есть'], ['Отмена']],
   },
 );
 
 export const historyExternalPreviewStep = chatMessages(
   historyExternalPreviewWarnStep,
-  tapButton('Сделать общее', '19:12'),
+  tapButton('Убрать подробности', '19:12'),
   {
     text: copyExternalPreviewPublic(EXTERNAL_PREVIEW_GENERAL),
     time: '19:12',

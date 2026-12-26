@@ -3,7 +3,7 @@ import { historyActiveFoundStep } from './active-request-shared.js';
 
 export const meta = {
   id: 'active-request-found',
-  title: 'Уже нашёл',
+  title: 'Закрыть вопрос',
   clientMode: 'bot-menu',
 };
 

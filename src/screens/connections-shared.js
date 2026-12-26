@@ -6,18 +6,19 @@ import { MARINA_LABEL, OLEG_LABEL } from './search-story.js';
 export const CONNECTIONS_CMD = '/connections';
 
 export const REMOVE_CONFIRM =
-  'Вы оба перестанете искать через друг друга. Марине я об этом не напишу. Вернуть можно только новой ссылкой.';
+  'Вы больше не сможете искать людей друг через друга. Марине я об этом не напишу. Вернуть можно только новой ссылкой.';
 
 export const BLOCK_CONFIRM =
   'Вы не увидите друг друга в поиске, и пути через Марину пропадут. Марине я об этом не напишу.';
 
-export const REVOKE_DONE = 'Ссылка отозвана. По ней больше нельзя зарегистрироваться.';
+export const REVOKE_DONE =
+  'Приглашение отозвано. По этой ссылке уже нельзя принять приглашение.';
 
 export const BLOCKED_INTRO = 'Здесь те, кого ты скрыл из поиска.';
 
 export const REMOVE_DONE = 'Марина удалена из сети. Вернуть можно только новой ссылкой.';
 
-export const BLOCK_DONE = 'Марина заблокирована. Она не узнает об этом.';
+export const BLOCK_DONE = 'Марина заблокирована. Я не отправлю ей уведомление.';
 
 export const OPEN_REQUEST_BAR = 'Мой запрос (открыт)';
 
@@ -51,10 +52,21 @@ export const historyConnectionsMarinaStep = chatMessages(
   },
 );
 
+const marinaProfileWithActions = {
+  text: copyPersonMarinaBody(),
+  time: '19:02',
+  keyboardRows: [
+    ['Написать', 'Дополнить'],
+    ['Удалить из сети', 'Заблокировать'],
+    ['Пожаловаться'],
+    ['← К списку'],
+  ],
+};
+
 const marinaActionsContext = chatMessages(
   historyConnectionsList,
   tapButton(MARINA_LABEL, '19:02'),
-  { text: copyPersonMarinaBody(), time: '19:02' },
+  marinaProfileWithActions,
 );
 
 export const historyConnectionsRemoveStep = chatMessages(
@@ -104,7 +116,7 @@ export const historyConnectionsRevokeStep = chatMessages(
   historyConnectionsInvitesStep,
   tapButton('Отозвать', '19:06'),
   {
-    text: 'Отозвать эту ссылку? По ней нельзя будет зарегистрироваться.',
+    text: 'Отозвать это приглашение? По ссылке нельзя будет его принять.',
     time: '19:06',
     keyboardRows: [['Отозвать', 'Отмена']],
   },

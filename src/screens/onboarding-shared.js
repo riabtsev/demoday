@@ -2,7 +2,7 @@ import { copyAboutAckMore } from './bot-copy.jsx';
 import { T } from './invite-story.js';
 
 export const WELCOME =
-  'Привет! Я 64:04–search. Помогаю находить людей в твоей сети реальных знакомств — и показываю, как на них выйти.';
+  'Привет! Я 64:04–search. Помогу найти человека с нужным опытом и подскажу, кого попросить о знакомстве.';
 
 export const BENEFITS_TEXT =
   'Что здесь можно найти: людей с нужным опытом среди знакомых и их связей и понятный путь, кому написать в Telegram.';
@@ -10,7 +10,7 @@ export const BENEFITS_TEXT =
 export const NETWORK_WHY = 'Зачем тебе эта сеть?';
 
 /** Вторая гифка: вступление + кейсы по кругу */
-export const BENEFIT_LEAD = 'Например ты можешь:';
+export const BENEFIT_LEAD = 'Например, ты можешь узнать, кто из знакомых уже открывал кофейню:';
 
 export const BENEFIT_CASES = [
   'увидеть, кто из окружения подходит под запрос и почему',
@@ -56,11 +56,11 @@ export const DISPLAY_TG_FIRST = 'Никита';
 export const DISPLAY_PUBLIC = 'Никита Л.';
 
 export const displayNamePromptText = (_tgFirst, displayName) =>
-  `В поиске тебя увидят знакомые, их знакомые и ещё один круг дальше. Показывать как ${displayName}?`;
+  `Так будет выглядеть твоё имя в поиске — ${displayName}. Видеть его смогут знакомые, их знакомые и ещё один круг людей.`;
 
 export const displayNameAckText = (displayName) => `Готово, в поиске ты — ${displayName}`;
 
-export const DISPLAY_CONFIRM_LABEL = 'Да';
+export const DISPLAY_CONFIRM_LABEL = 'Оставить имя';
 export const DISPLAY_CHANGE_LABEL = 'Изменить';
 
 export function buildDisplayNamePromptHistory(prefix, tgFirst, displayName, time) {
@@ -96,21 +96,22 @@ export const historyDisplayNameDone = buildDisplayNameDoneHistory(
   T.nikitaName,
 );
 
-export const DISPLAY_CHANGE_PROMPT = 'Как показывать в поиске? Формат: имя и фамилия с инициалом.';
+export const DISPLAY_CHANGE_PROMPT =
+  'Напиши имя и первую букву фамилии. Например, Ник Л.';
 
 export const historyDisplayNameEdit = [
   ...historyDisplayNamePrompt,
   { tap: DISPLAY_CHANGE_LABEL, time: T.nikitaName },
   { text: DISPLAY_CHANGE_PROMPT, time: T.nikitaName, keyboardRows: [['Отмена']] },
-  { out: true, text: 'Никита Л.', time: T.nikitaName },
-  { text: displayNameAckText('Никита Л.'), time: T.nikitaName },
+  { out: true, text: 'Ник Л.', time: T.nikitaName },
+  { text: displayNameAckText('Ник Л.'), time: T.nikitaName },
 ];
 
 export const ABOUT_PROMPT_LEAD =
   'Расскажи о себе в паре предложений: чем занимаешься и с чем можешь помочь.';
 
 export const ABOUT_PROMPT_VISIBILITY =
-  'По этому тексту тебя будут находить. Не пиши то, чем не готов делиться.';
+  'По этому тексту тебя будут находить. Пиши только о себе. Не указывай телефоны, адреса и личные сведения других людей.';
 
 export const ABOUT_EXAMPLES_STATIC =
   'Например: «Фотограф, снимаю свадьбы, помогу с референсами» или «Учитель, ищу коллег по методикам».';
@@ -124,7 +125,7 @@ export const ABOUT_USER_SAMPLE =
 export const ABOUT_ACK = 'Спасибо, записал.';
 
 export const ABOUT_TOO_SHORT =
-  'Маловато, чтобы тебя нашли. Напиши, чем занимаешься и чем можешь помочь знакомым.';
+  'Добавь один пример. С каким вопросом к тебе можно обратиться?';
 
 export const historyAboutPrompt = [
   ...historyDisplayNameDone,

@@ -18,7 +18,7 @@ export const INVITER_USERNAME = STORY_INVITER;
 export const INVITEE_ABOUT_SAMPLE =
   'Закупаю кофе для сети магазинов, знаю поставщиков и сезонные лоты. Ищу коллег по HoReCa и могу подсказать по закупкам.';
 
-const arrivalWelcome = `Привет! Я 64:04–search. Тебя позвал ${INVITER_USERNAME}. Помогаю находить людей в сети реальных знакомств.`;
+const arrivalWelcome = `Привет! Я 64:04–search. Тебя позвал ${INVITER_USERNAME}. Помогу найти человека с нужным опытом и подскажу, кого попросить о знакомстве.`;
 
 const BASE_INVITE = [
   { out: true, text: `/start ${INVITE_START_PARAM}`, time: T.marinaStart },
@@ -59,10 +59,12 @@ export const historyInviteArrivalOnboarding = [
   { text: copyAboutAckMore, time: T.marinaDone },
 ];
 
-export const INVITE_ARRIVAL_ACCEPT_PROMPT = `Примешь знакомство с ${INVITER_USERNAME}? Вы сможете искать людей через знакомых друг друга.`;
+export const INVITE_ARRIVAL_ACCEPT_PROMPT =
+  'Добавить Никиту в знакомые? После этого вы сможете искать людей через знакомых друг друга.';
 
-export const INVITE_ARRIVAL_ACCEPT_USER = 'Принять знакомство';
-export const INVITE_ARRIVAL_DECLINE_USER = 'Не сейчас';
+export const INVITE_ARRIVAL_ACCEPT_USER = 'Добавить';
+export const INVITE_ARRIVAL_LATER_USER = 'Позже';
+export const INVITE_ARRIVAL_DECLINE_USER = 'Отклонить';
 
 export const INVITE_ARRIVAL_CONNECTED = `${INVITER_USERNAME} теперь в твоей сети.`;
 
@@ -74,7 +76,7 @@ export const historyInviteArrivalAccept = [
   {
     text: INVITE_ARRIVAL_ACCEPT_PROMPT,
     time: T.marinaDone,
-    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER, INVITE_ARRIVAL_DECLINE_USER]],
+    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_LATER_USER, INVITE_ARRIVAL_DECLINE_USER]],
   },
 ];
 
@@ -83,7 +85,7 @@ export const historyInviteArrivalDecline = [
   {
     text: INVITE_ARRIVAL_ACCEPT_PROMPT,
     time: T.marinaDone,
-    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER, INVITE_ARRIVAL_DECLINE_USER]],
+    keyboardRows: [[INVITE_ARRIVAL_ACCEPT_USER], [INVITE_ARRIVAL_LATER_USER, INVITE_ARRIVAL_DECLINE_USER]],
   },
   { tap: INVITE_ARRIVAL_DECLINE_USER, time: T.marinaAccept },
   { text: INVITE_ARRIVAL_DECLINED, time: T.marinaAccept },
@@ -97,7 +99,7 @@ export const historyInviteArrivalDone = [
 ];
 
 export const INVITE_RACE_LOST =
-  'Ссылкой уже воспользовались, пока ты регистрировался. Попроси у Никиты новую — профиль сохранён.';
+  'Этим приглашением уже воспользовались. Твой профиль сохранён. Попроси у Никиты новую ссылку.';
 
 export const historyInviteArrivalRace = [
   ...historyInviteArrivalOnboarding,
