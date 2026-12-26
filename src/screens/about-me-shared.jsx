@@ -28,7 +28,8 @@ const overviewBody = (
     <TgBlockquote>
       {TRAITS_SAMPLE.map((t, index) => (
         <span key={t}>
-          {index > 0 ? '\n' : null}· {t}
+          {index > 0 ? '\n' : null}
+          {t}
         </span>
       ))}
     </TgBlockquote>

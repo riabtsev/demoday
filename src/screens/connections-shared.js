@@ -19,7 +19,7 @@ export const REMOVE_DONE = 'Марина удалена из сети. Верн�
 
 export const BLOCK_DONE = 'Марина заблокирована. Она не узнает об этом.';
 
-export const OPEN_REQUEST_BAR = 'Мой запрос · открыт';
+export const OPEN_REQUEST_BAR = 'Мой запрос (открыт)';
 
 export const historyConnectionsList = [
   { out: true, text: CONNECTIONS_CMD, time: '19:01' },
@@ -30,7 +30,7 @@ export const historyConnectionsList = [
       [MARINA_LABEL, OLEG_LABEL],
       [OPEN_REQUEST_BAR],
       ['Добавить знакомого'],
-      ['Приглашения · 1'],
+      ['Приглашения (1)'],
       ['Заблокированные'],
     ],
   },
@@ -91,9 +91,9 @@ export const historyConnectionsBlockDoneStep = chatMessages(
 
 export const historyConnectionsInvitesStep = chatMessages(
   historyConnectionsList,
-  tapButton('Приглашения · 1', '19:05'),
+  tapButton('Приглашения (1)', '19:05'),
   {
-    text: `Новая ссылка · создана 26 дек\n${INVITE_LINK_ACTIVE}`,
+    text: `Новая ссылка, создана 26 дек\n${INVITE_LINK_ACTIVE}`,
     time: '19:05',
     copyable: true,
     keyboardRows: [['Скопировать', 'Отозвать'], ['← К списку']],

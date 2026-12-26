@@ -12,7 +12,7 @@ export const HELP_BODY = `Помощь по боту 64:04–search
 Уточнить прошлый поиск можно кнопкой «Уточнить» под выдачей.
 
 Команды:
-${BOT_MENU_COMMANDS.map((c) => `· ${c.command} — ${c.title}`).join('\n')}
+${BOT_MENU_COMMANDS.map((c) => `${c.command} — ${c.title}`).join('\n')}
 
 Поиск работает только по твоей сети знакомых.`;
 

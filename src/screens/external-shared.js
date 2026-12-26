@@ -1,6 +1,7 @@
 import { chatMessages, tapButton } from '../components/story-step.js';
 import { copyExternalPreviewPublic, copyExternalPrivacyWarn } from './bot-copy.jsx';
 import { historyConnectionsList } from './connections-shared.js';
+import { IGOR_LABEL } from './search-story.js';
 
 export const ADD_CHOICE = 'Кого добавить?';
 
@@ -84,16 +85,16 @@ export const historyExternalDoneStep = chatMessages(
 );
 
 export const historyExternalListStep = chatMessages(historyExternalDoneStep, {
-  text: 'Мои знакомые\nМарина П. · Олег Т.\nИгорь · без аккаунта',
+  text: `Мои знакомые\nМарина П., Олег Т.\n${IGOR_LABEL}`,
   time: '19:13',
-  keyboardRows: [['Игорь · без аккаунта'], ['← К списку']],
+  keyboardRows: [[IGOR_LABEL], ['← К списку']],
 });
 
 export const historyExternalCardStep = chatMessages(
   historyExternalListStep,
-  tapButton('Игорь · без аккаунта', '19:14'),
+  tapButton(IGOR_LABEL, '19:14'),
   {
-    text: `Игорь · без аккаунта\n\n${EXTERNAL_PREVIEW_GENERAL}\n\n${EXTERNAL_REGISTERED_HINT}`,
+    text: `${IGOR_LABEL}\n\n${EXTERNAL_PREVIEW_GENERAL}\n\n${EXTERNAL_REGISTERED_HINT}`,
     time: '19:14',
     keyboardRows: [['Изменить', 'Удалить'], ['← К списку']],
   },

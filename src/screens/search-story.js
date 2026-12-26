@@ -7,7 +7,7 @@ export const MARINA_HANDLE = STORY_INVITEE;
 export const MARINA_LABEL = 'Марина П.';
 export const OLEG_LABEL = 'Олег Т.';
 export const DIMA_LABEL = 'Дима С.';
-export const IGOR_LABEL = 'Игорь · без аккаунта';
+export const IGOR_LABEL = 'Игорь, без аккаунта';
 export const EXTERNAL_COFFEE_LABEL = 'Владелица кофейни';
 
 export const QUERY_COFFEE = 'Хочу открыть кофейню, с кем поговорить?';

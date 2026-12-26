@@ -205,7 +205,7 @@ export const historyRefineResultsStep = chatMessages(
     text: (
       <>
         <b>Хочу открыть кофейню</b>
-        <i> · именно в Алматы</i>
+        <i>, именно в Алматы</i>
       </>
     ),
     time: '18:14',

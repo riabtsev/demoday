@@ -75,7 +75,7 @@ export const historyActiveOlegHelpStep = chatMessages(
 );
 
 export const historyActiveNikitaMatchStep = chatMessages(historyActiveSentStep, {
-  text: `${ACTIVE_NIKITA_MATCH}\n\nОткрытый запрос · ${copyActiveRequestQuote()}`,
+  text: `${ACTIVE_NIKITA_MATCH}\n\nОткрытый запрос: ${copyActiveRequestQuote()}`,
   time: '18:27',
   keyboardRows: [['Написать Олегу'], ['Уже нашёл']],
 });
