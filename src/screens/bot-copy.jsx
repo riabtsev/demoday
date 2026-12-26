@@ -77,7 +77,7 @@ export function copyExternalPreviewPublic(publicText) {
 export function copyExternalPrivacyWarn() {
   return (
     <>
-      Похоже, по этому описанию человека <b>легко узнать</b>. Сделать формулировку общее?
+      По такому тексту знакомые могут <b>догадаться, кто это</b>. Переписать описание в более общем виде?
     </>
   );
 }

@@ -59,8 +59,8 @@ function HowGifPlaceholder() {
           <div className="tg-how-card">
             <p className="tg-how-card-title">1. {step1.label}</p>
             <div className="tg-how-bubbles">
-              <span className="tg-how-bubble tg-how-bubble--in">Коротко о себе?</span>
-              <span className="tg-how-bubble tg-how-bubble--out">Продакт, финтех</span>
+              <span className="tg-how-bubble tg-how-bubble--in">Кого ищешь?</span>
+              <span className="tg-how-bubble tg-how-bubble--out">Хочу открыть кофейню</span>
             </div>
             <p className="tg-how-card-foot">{step1.hint}</p>
           </div>
@@ -86,7 +86,7 @@ function HowGifPlaceholder() {
             <div className="tg-how-search">
               <div className="tg-how-search-row">
                 <span className="tg-how-lbl">Запрос</span>
-                <span className="tg-how-val">бэкенд Go, highload</span>
+                <span className="tg-how-val">опыт открытия кофеен</span>
               </div>
               <div className="tg-how-search-arrow" aria-hidden>
                 ↓

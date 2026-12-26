@@ -4,17 +4,22 @@ import { ABOUT_USER_SAMPLE, DISPLAY_PUBLIC } from './onboarding-shared.js';
 
 export const ABOUT_CMD = '/about_me';
 
+export const TRAIT_EVENT_ORG = 'Организует городские ивенты';
+export const TRAIT_INTERESTS = 'Интерес: бег, походы';
+export const TRAIT_SEEKS_COFFEE = 'Ищет людей с опытом кофеен';
+export const TRAIT_HELPS_EVENTS = 'Может помочь с продвижением ивентов';
+
 export const TRAITS_SAMPLE = [
-  'Продукт в финтехе',
-  'Интерес: бег, настольные игры',
-  'Ищет людей с опытом data-driven продуктов',
-  'Может помочь с запуском фич и исследованиями',
+  TRAIT_EVENT_ORG,
+  TRAIT_INTERESTS,
+  TRAIT_SEEKS_COFFEE,
+  TRAIT_HELPS_EVENTS,
 ];
 
 export const INTERVIEW_Q1 =
-  'В рассказе есть финтех. Это больше B2B или B2C? Одно предложение хватит.';
+  'В рассказе есть кофейня. Ты уже что-то открывал или пока только планируешь?';
 
-export const INTERVIEW_ADDED = 'Добавил: B2B-платежи, опыт в корпоративном сегменте.';
+export const INTERVIEW_ADDED = 'Добавил: пока планирует, интересуется небольшим форматом у дома.';
 
 const overviewBody = (
   <>
@@ -88,10 +93,10 @@ export const historyAboutTraitsStep = chatMessages(
     text: 'Выбери пункт:',
     time: '20:04',
     keyboardRows: [
-      ['Продукт в финтехе'],
-      ['Интерес: бег, настолки'],
-      ['Ищет людей с опытом data-driven'],
-      ['Может помочь с запуском фич'],
+      [TRAIT_EVENT_ORG],
+      [TRAIT_INTERESTS],
+      [TRAIT_SEEKS_COFFEE],
+      [TRAIT_HELPS_EVENTS],
       ['Добавить'],
       ['← Назад'],
     ],
@@ -100,9 +105,9 @@ export const historyAboutTraitsStep = chatMessages(
 
 export const historyAboutTraitEditStep = chatMessages(
   historyAboutTraitsStep,
-  tapButton('Продукт в финтехе', '20:05'),
+  tapButton(TRAIT_EVENT_ORG, '20:05'),
   {
-    text: '«Продукт в финтехе». Что сделать?',
+    text: `«${TRAIT_EVENT_ORG}». Что сделать?`,
     time: '20:05',
     keyboardRows: [['Изменить', 'Удалить'], ['← Назад']],
   },
@@ -137,7 +142,7 @@ export const historyAboutInterviewDoneStep = chatMessages(
     ),
     time: '20:06',
   },
-  { out: true, text: 'В основном B2B, платежи для бизнеса.', time: '20:07' },
+  { out: true, text: 'Пока только планирую, хочу небольшой формат у дома.', time: '20:07' },
   {
     text: INTERVIEW_ADDED,
     time: '20:07',
